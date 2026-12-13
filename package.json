@@ -12,7 +12,7 @@
     "new": "node tools/new-recipe.mjs",
     "pages": "node tools/import-pages.mjs",
     "photo": "node tools/photo.mjs",
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"
