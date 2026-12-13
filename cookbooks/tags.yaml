@@ -1,0 +1,28 @@
+# Tag slug → label in each language. Add a line for every new tag you use.
+vianoce: { sk: Vianoce, en: Christmas }
+velka-noc: { sk: Veľká noc, en: Easter }
+pecivo: { sk: Pečivo, en: Baking }
+kolace: { sk: Koláče, en: Cakes }
+torty: { sk: Torty, en: Gateaux }
+kolacky: { sk: Drobné pečivo, en: Small bakes }
+napoje: { sk: Nápoje, en: Drinks }
+alkohol: { sk: Alkohol, en: Spirits }
+nepecene: { sk: Nepečené, en: No-bake }
+natierky: { sk: Nátierky, en: Spreads }
+polievky: { sk: Polievky, en: Soups }
+maso: { sk: Mäso, en: Meat }
+bezmasite: { sk: Bezmäsité, en: Meatless }
+zavaranie: { sk: Zaváranie, en: Preserving }
+rychle: { sk: Rýchle, en: Quick }
+mikrovlnka: { sk: Mikrovlnka, en: Microwave }
+ryby: { sk: Ryby, en: Fish }
+salaty: { sk: Šaláty, en: Salads }
+prilohy: { sk: Prílohy, en: Sides }
+omacky: { sk: Omáčky, en: Sauces }
+asia: { sk: Ázia, en: Asia }
+pikantne: { sk: Pikantné, en: Spicy }
+ryza: { sk: Ryža, en: Rice }
+rezance: { sk: Rezance, en: Noodles }
+dezerty: { sk: Dezerty, en: Desserts }
+zmrzlina: { sk: Zmrzlina, en: Ice cream }
+plnky: { sk: Plnky a krémy, en: Fillings and creams }

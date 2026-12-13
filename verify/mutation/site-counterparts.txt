@@ -1,0 +1,95 @@
+$ node --test test/site.test.mjs
+mutate site-counterparts
+files tools/check-site.mjs
+planted 67 edits, every one this command can make here.
+killed    58. The check failed on a planted defect.
+survived  9. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     58 of 67 caught of the defects that ran, 86.6%.
+
+survivors. Each is a defect the check did not notice.
+  tools/check-site.mjs:12  word: 'dist' becomes 'utf8'
+  tools/check-site.mjs:12  word: 'dist' becomes 'cookbooks'
+  tools/check-site.mjs:18  condition: !existsSync(dist) becomes false
+  tools/check-site.mjs:20  number: 2 becomes 3
+  tools/check-site.mjs:43  condition: /\/pages\/[^/]+$/.test(rel) becomes true
+  tools/check-site.mjs:62  condition: l === first becomes false
+  tools/check-site.mjs:71  number: 1 becomes 0
+  tools/check-site.mjs:75  number: 0 becomes 1
+  tools/check-site.mjs:97  number: 60 becomes 61
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    tools/check-site.mjs:12  number: 2 becomes 3. exit 1
+  survived  tools/check-site.mjs:12  word: 'dist' becomes 'utf8'
+  survived  tools/check-site.mjs:12  word: 'dist' becomes 'cookbooks'
+  killed    tools/check-site.mjs:13  number: 3 becomes 4. exit 1
+  killed    tools/check-site.mjs:18  condition: !existsSync(dist) becomes true. exit 1
+  survived  tools/check-site.mjs:18  condition: !existsSync(dist) becomes false
+  survived  tools/check-site.mjs:20  number: 2 becomes 3
+  killed    tools/check-site.mjs:28  condition: statSync(full).isDirectory() becomes true. exit 1
+  killed    tools/check-site.mjs:28  condition: statSync(full).isDirectory() becomes false. exit 1
+  killed    tools/check-site.mjs:29  condition: name.endsWith('.html') becomes true. exit 1
+  killed    tools/check-site.mjs:29  condition: name.endsWith('.html') becomes false. exit 1
+  killed    tools/check-site.mjs:29  arithmetic: + becomes -. exit 1
+  killed    tools/check-site.mjs:40  arithmetic: + becomes -. exit 1
+  killed    tools/check-site.mjs:41  condition: statSync(full).isDirectory() becomes true. exit 1
+  killed    tools/check-site.mjs:41  condition: statSync(full).isDirectory() becomes false. exit 1
+  killed    tools/check-site.mjs:42  condition: /\.(ya?ml|md)$/.test(name) becomes true. exit 1
+  killed    tools/check-site.mjs:42  condition: /\.(ya?ml|md)$/.test(name) becomes false. exit 1
+  killed    tools/check-site.mjs:42  word: 'utf8' becomes 'dist'. exit 1
+  killed    tools/check-site.mjs:42  word: 'utf8' becomes 'cookbooks'. exit 1
+  survived  tools/check-site.mjs:43  condition: /\/pages\/[^/]+$/.test(rel) becomes true
+  killed    tools/check-site.mjs:43  condition: /\/pages\/[^/]+$/.test(rel) becomes false. exit 1
+  killed    tools/check-site.mjs:45  word: 'cookbooks' becomes 'dist'. exit 1
+  killed    tools/check-site.mjs:45  word: 'cookbooks' becomes 'utf8'. exit 1
+  killed    tools/check-site.mjs:50  condition: !htmlSet.has(p) becomes true. exit 1
+  killed    tools/check-site.mjs:50  condition: !htmlSet.has(p) becomes false. exit 1
+  killed    tools/check-site.mjs:54  condition: !htmlSet.has(`/${l}/${cb.slug}/index.html`) becomes true. exit 1
+  killed    tools/check-site.mjs:54  condition: !htmlSet.has(`/${l}/${cb.slug}/index.html`) becomes false. exit 1
+  killed    tools/check-site.mjs:60  condition: !langs.includes(first) becomes true. exit 1
+  killed    tools/check-site.mjs:60  condition: !langs.includes(first) becomes false. exit 1
+  killed    tools/check-site.mjs:62  condition: l === first becomes true. exit 1
+  survived  tools/check-site.mjs:62  condition: l === first becomes false
+  killed    tools/check-site.mjs:62  compare: === becomes !==. exit 1
+  killed    tools/check-site.mjs:64  condition: !htmlSet.has(twin) becomes true. exit 1
+  killed    tools/check-site.mjs:64  condition: !htmlSet.has(twin) becomes false. exit 1
+  killed    tools/check-site.mjs:70  condition: !u.startsWith(base) becomes true. exit 1
+  killed    tools/check-site.mjs:70  condition: !u.startsWith(base) becomes false. exit 1
+  killed    tools/check-site.mjs:71  arithmetic: - becomes +. exit 1
+  survived  tools/check-site.mjs:71  number: 1 becomes 0
+  killed    tools/check-site.mjs:71  number: 0 becomes 1. exit 1
+  killed    tools/check-site.mjs:71  number: 0 becomes 1. exit 1
+  killed    tools/check-site.mjs:72  condition: p.endsWith('/') becomes true. exit 1
+  killed    tools/check-site.mjs:72  condition: p.endsWith('/') becomes false. exit 1
+  survived  tools/check-site.mjs:75  number: 0 becomes 1
+  killed    tools/check-site.mjs:78  word: 'utf8' becomes 'dist'. exit 1
+  killed    tools/check-site.mjs:78  word: 'utf8' becomes 'cookbooks'. exit 1
+  killed    tools/check-site.mjs:81  condition: m[1] becomes true. exit 1
+  killed    tools/check-site.mjs:81  condition: m[1] becomes false. exit 1
+  killed    tools/check-site.mjs:81  number: 1 becomes 0. exit 1
+  killed    tools/check-site.mjs:81  number: 1 becomes 0. exit 1
+  killed    tools/check-site.mjs:82  number: 2 becomes 3. exit 1
+  killed    tools/check-site.mjs:82  number: 0 becomes 1. exit 1
+  killed    tools/check-site.mjs:85  condition: /^(https?:|mailto:|tel:|data:|#|javascript:)/.test(u) || u.startsWith('//') becomes true. exit 1
+  killed    tools/check-site.mjs:85  condition: /^(https?:|mailto:|tel:|data:|#|javascript:)/.test(u) || u.startsWith('//') becomes false. exit 1
+  killed    tools/check-site.mjs:85  operand: delete /^(https?:|mailto:|tel:|data:|#|javascript:)/.test(u) ||. exit 1
+  killed    tools/check-site.mjs:85  operand: delete || u.startsWith('//'). exit 1
+  killed    tools/check-site.mjs:85  logic: || becomes &&. exit 1
+  killed    tools/check-site.mjs:87  condition: p === null becomes true. exit 1
+  killed    tools/check-site.mjs:87  condition: p === null becomes false. exit 1
+  killed    tools/check-site.mjs:87  compare: === becomes !==. exit 1
+  killed    tools/check-site.mjs:92  condition: !existsSync(join(dist, p)) becomes true. exit 1
+  killed    tools/check-site.mjs:92  condition: !existsSync(join(dist, p)) becomes false. exit 1
+  killed    tools/check-site.mjs:96  condition: problems.length becomes true. exit 1
+  killed    tools/check-site.mjs:96  condition: problems.length becomes false. exit 1
+  killed    tools/check-site.mjs:97  arithmetic: + becomes -. exit 1
+  killed    tools/check-site.mjs:97  number: 0 becomes 1. exit 1
+  survived  tools/check-site.mjs:97  number: 60 becomes 61
+  killed    tools/check-site.mjs:98  number: 1 becomes 0. exit 1

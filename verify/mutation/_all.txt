@@ -1,0 +1,73 @@
+mutate --all
+5 of 5 properties measured in 3 runs. Properties with the same command, the same covered code and the same level are one run.
+
+From the weakest check to the strongest.
+score  killed  survived  planted  properties
+86.6%      58         9       67  site-counterparts
+91.3%      73         7       80  content-precondition, content-liveness
+92.5%      74         6       80  scale-identity, scale-amount
+
+run 1 of 3. 2 properties: scale-identity, scale-amount
+$ node --test test/scale.test.mjs
+mutate scale-identity
+files src/lib/scale.js
+planted 80 of 119 possible edits (sampled, seed 1, at most 80).
+killed    74. The check failed on a planted defect.
+survived  6. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     74 of 80 caught of the defects that ran, 92.5%.
+
+survivors. Each is a defect the check did not notice.
+  src/lib/scale.js:18  number: 0 becomes 1
+  src/lib/scale.js:40  compare: < becomes <=
+  src/lib/scale.js:41  compare: < becomes <=
+  src/lib/scale.js:43  compare: < becomes <=
+  src/lib/scale.js:46  compare: >= becomes >
+  src/lib/scale.js:46  number: 10 becomes 11
+
+run 2 of 3. 2 properties: content-precondition, content-liveness
+$ node --test test/content.test.mjs
+mutate content-precondition
+files src/lib/content-core.js
+planted 80 of 252 possible edits (sampled, seed 1, at most 80).
+killed    73. The check failed on a planted defect.
+survived  7. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     73 of 80 caught of the defects that ran, 91.3%.
+
+survivors. Each is a defect the check did not notice.
+  src/lib/content-core.js:10  word: 'salad' becomes 'soup'
+  src/lib/content-core.js:11  word: 'preserve' becomes 'soup'
+  src/lib/content-core.js:95  throw: delete throw e;
+  src/lib/content-core.js:108  number: 1 becomes 0
+  src/lib/content-core.js:109  number: 1 becomes 0
+  src/lib/content-core.js:146  condition: parsed becomes true
+  src/lib/content-core.js:175  arithmetic: - becomes +
+
+run 3 of 3. 1 property: site-counterparts
+$ node --test test/site.test.mjs
+mutate site-counterparts
+files tools/check-site.mjs
+planted 67 edits, every one this command can make here.
+killed    58. The check failed on a planted defect.
+survived  9. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     58 of 67 caught of the defects that ran, 86.6%.
+
+survivors. Each is a defect the check did not notice.
+  tools/check-site.mjs:12  word: 'dist' becomes 'utf8'
+  tools/check-site.mjs:12  word: 'dist' becomes 'cookbooks'
+  tools/check-site.mjs:18  condition: !existsSync(dist) becomes false
+  tools/check-site.mjs:20  number: 2 becomes 3
+  tools/check-site.mjs:43  condition: /\/pages\/[^/]+$/.test(rel) becomes true
+  tools/check-site.mjs:62  condition: l === first becomes false
+  tools/check-site.mjs:71  number: 1 becomes 0
+  tools/check-site.mjs:75  number: 0 becomes 1
+  tools/check-site.mjs:97  number: 60 becomes 61
+
+next. Read the survivors, the weakest check first. For each one that is a gap in the check, add a case that fails with that defect in, then run this again. --min <percent> makes a score under it exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.

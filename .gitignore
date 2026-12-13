@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# raw source material is large; keep only the logs and notes
+sources/**/*
+!sources/**/
+!sources/**/*.md

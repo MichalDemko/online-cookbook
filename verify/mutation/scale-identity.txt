@@ -1,0 +1,106 @@
+$ node --test test/scale.test.mjs
+mutate scale-identity
+files src/lib/scale.js
+planted 80 of 171 possible edits (sampled, seed 1, at most 80).
+killed    73. The check failed on a planted defect.
+survived  7. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     73 of 80 caught of the defects that ran, 91.3%.
+
+survivors. Each is a defect the check did not notice.
+  src/lib/scale.js:22  number: 1 becomes 0
+  src/lib/scale.js:26  number: 0 becomes 1
+  src/lib/scale.js:46  arithmetic: + becomes -
+  src/lib/scale.js:49  compare: < becomes <=
+  src/lib/scale.js:51  compare: < becomes <=
+  src/lib/scale.js:54  compare: >= becomes >
+  src/lib/scale.js:81  operand: delete a.includes('/') !== b.includes('/') &&
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    src/lib/scale.js:7  number: 0.25 becomes 1.25. exit 1
+  killed    src/lib/scale.js:7  number: 0.75 becomes 1.75. exit 1
+  killed    src/lib/scale.js:7  number: 1 becomes 0. exit 1
+  killed    src/lib/scale.js:7  number: 3 becomes 4. exit 1
+  killed    src/lib/scale.js:7  arithmetic: / becomes *. exit 1
+  killed    src/lib/scale.js:7  number: 3 becomes 4. exit 1
+  killed    src/lib/scale.js:7  number: 0.125 becomes 1.125. exit 1
+  killed    src/lib/scale.js:12  word: 'gu' becomes 'sk'. exit 1
+  killed    src/lib/scale.js:22  condition: uni becomes false. exit 1
+  survived  src/lib/scale.js:22  number: 1 becomes 0
+  killed    src/lib/scale.js:22  arithmetic: + becomes -. exit 1
+  killed    src/lib/scale.js:24  number: 2 becomes 3. exit 1
+  killed    src/lib/scale.js:26  condition: frac becomes true. exit 1
+  survived  src/lib/scale.js:26  number: 0 becomes 1
+  killed    src/lib/scale.js:33  condition: !m becomes false. exit 1
+  killed    src/lib/scale.js:34  number: 2 becomes 3. exit 1
+  killed    src/lib/scale.js:35  number: 3 becomes 4. exit 1
+  killed    src/lib/scale.js:36  condition: !Number.isFinite(from) || (to !== undefined && !Number.isFinite(to)) becomes true. exit 1
+  killed    src/lib/scale.js:36  logic: || becomes &&. exit 1
+  killed    src/lib/scale.js:36  compare: !== becomes ===. exit 1
+  killed    src/lib/scale.js:36  logic: && becomes ||. exit 1
+  killed    src/lib/scale.js:37  number: 1 becomes 0. exit 1
+  killed    src/lib/scale.js:37  number: 0 becomes 1. exit 1
+  killed    src/lib/scale.js:41  number: 8 becomes 9. exit 1
+  killed    src/lib/scale.js:41  number: 1 becomes 0. exit 1
+  killed    src/lib/scale.js:41  arithmetic: / becomes *. exit 1
+  killed    src/lib/scale.js:41  number: 4 becomes 5. exit 1
+  killed    src/lib/scale.js:41  number: 3 becomes 4. exit 1
+  killed    src/lib/scale.js:41  number: 2 becomes 3. exit 1
+  killed    src/lib/scale.js:41  number: 2 becomes 3. exit 1
+  killed    src/lib/scale.js:41  arithmetic: / becomes *. exit 1
+  killed    src/lib/scale.js:41  number: 3 becomes 4. exit 1
+  killed    src/lib/scale.js:45  word: 'sk' becomes 'gu'. exit 1
+  survived  src/lib/scale.js:46  arithmetic: + becomes -
+  killed    src/lib/scale.js:48  number: 0.01 becomes 1.01. exit 1
+  killed    src/lib/scale.js:49  condition: n < 10 becomes true. exit 1
+  killed    src/lib/scale.js:49  condition: n < 10 becomes false. exit 1
+  survived  src/lib/scale.js:49  compare: < becomes <=
+  killed    src/lib/scale.js:49  number: 10 becomes 11. exit 1
+  survived  src/lib/scale.js:51  compare: < becomes <=
+  killed    src/lib/scale.js:51  number: 0.01 becomes 1.01. exit 1
+  killed    src/lib/scale.js:54  number: 100 becomes 101. exit 1
+  survived  src/lib/scale.js:54  compare: >= becomes >
+  killed    src/lib/scale.js:54  arithmetic: / becomes *. exit 1
+  killed    src/lib/scale.js:54  arithmetic: * becomes /. exit 1
+  killed    src/lib/scale.js:54  number: 100 becomes 101. exit 1
+  killed    src/lib/scale.js:54  arithmetic: / becomes *. exit 1
+  killed    src/lib/scale.js:56  word: 'sk' becomes 'gu'. exit 1
+  killed    src/lib/scale.js:56  word: 'sk' becomes 'string'. exit 1
+  killed    src/lib/scale.js:66  number: 1 becomes 0. exit 1
+  killed    src/lib/scale.js:67  number: 2 becomes 3. exit 1
+  killed    src/lib/scale.js:67  compare: !== becomes ===. exit 1
+  killed    src/lib/scale.js:70  logic: || becomes &&. exit 1
+  killed    src/lib/scale.js:71  logic: && becomes ||. exit 1
+  killed    src/lib/scale.js:71  logic: && becomes ||. exit 1
+  killed    src/lib/scale.js:72  boolean: true becomes false. exit 1
+  killed    src/lib/scale.js:73  number: 0 becomes 1. exit 1
+  killed    src/lib/scale.js:81  condition: a.includes('/') !== b.includes('/') && (/[.,]/.test(a) || /[.,]/.test(b)) becomes true. exit 1
+  killed    src/lib/scale.js:81  condition: a.includes('/') !== b.includes('/') && (/[.,]/.test(a) || /[.,]/.test(b)) becomes false. exit 1
+  survived  src/lib/scale.js:81  operand: delete a.includes('/') !== b.includes('/') &&
+  killed    src/lib/scale.js:81  operand: delete && (/[.,]/.test(a) || /[.,]/.test(b)). exit 1
+  killed    src/lib/scale.js:82  arithmetic: * becomes /. exit 1
+  killed    src/lib/scale.js:82  number: 100 becomes 101. exit 1
+  killed    src/lib/scale.js:82  arithmetic: / becomes *. exit 1
+  killed    src/lib/scale.js:82  compare: === becomes !==. exit 1
+  killed    src/lib/scale.js:89  word: 'sk' becomes 'u'. exit 1
+  killed    src/lib/scale.js:89  word: 'sk' becomes 'gu'. exit 1
+  killed    src/lib/scale.js:89  word: 'sk' becomes 'string'. exit 1
+  killed    src/lib/scale.js:90  compare: === becomes !==. exit 1
+  killed    src/lib/scale.js:91  condition: typeof line !== 'string' || /:\s*$/.test(line) becomes true. exit 1
+  killed    src/lib/scale.js:91  condition: typeof line !== 'string' || /:\s*$/.test(line) becomes false. exit 1
+  killed    src/lib/scale.js:91  operand: delete typeof line !== 'string' ||. exit 1
+  killed    src/lib/scale.js:91  operand: delete || /:\s*$/.test(line). exit 1
+  killed    src/lib/scale.js:91  compare: !== becomes ===. exit 1
+  killed    src/lib/scale.js:91  word: 'string' becomes 'gu'. exit 1
+  killed    src/lib/scale.js:94  condition: !a.amount becomes true. exit 1
+  killed    src/lib/scale.js:95  compare: !== becomes ===. exit 1
+  killed    src/lib/scale.js:95  arithmetic: * becomes /. exit 1
+  killed    src/lib/scale.js:96  arithmetic: + becomes -. exit 1
+  killed    src/lib/scale.js:98  arithmetic: + becomes -. exit 1

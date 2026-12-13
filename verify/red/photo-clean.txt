@@ -1,0 +1,35 @@
+# made by 100x verify mutate
+# command: node --test --test-name-pattern="npm run photo makes it safe" test/content.test.mjs
+# defect: tools/photo.mjs:16 number: 2 becomes 3
+# exit: 1
+# digest: 2be94d620a37fc48
+FAIL  photo-clean. a planted defect made the check fail at tools/photo.mjs:16: number: 2 becomes 3 (exit 1)
+✔ planted: a photo carrying a GPS location fails and names the file; npm run photo makes it safe (104.367292ms)
+✖ npm run photo makes it safe: a recipe folder, HEIC and PNG, size cap, sideways photo turned upright (341.478709ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 541.663459
+
+✖ failing tests:
+
+test at test/content.test.mjs:264:1
+✖ npm run photo makes it safe: a recipe folder, HEIC and PNG, size cap, sideways photo turned upright (341.478709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 2
+  
+      at TestContext.<anonymous> (file://<project>/test/content.test.mjs:290:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

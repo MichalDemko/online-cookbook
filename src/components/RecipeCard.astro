@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import KindArt from './art/KindArt.astro';
+import { recipeText, tagLabel, pageSpot, credit } from '../lib/content.js';
+import { t } from '../lib/i18n.js';
+import { url } from '../lib/url.js';
+import site from '../../site.config.mjs';
+
+interface Props { recipe: any; lang: string; showCookbook?: string; anchor?: string }
+const { recipe, lang, showCookbook, anchor } = Astro.props;
+const text = recipeText(recipe, lang);
+const by = credit(recipe);
+const photo = recipe.photos[0];
+// No food photo yet: show the handwritten source page, with the dish drawing as a badge.
+const page = !photo && site.showSourcePages ? recipe.pageImages[0] : undefined;
+// Several recipes share one notebook spread: zoom each card into a different spot of it.
+const { fx, fy } = page ? pageSpot(recipe) : { fx: 0, fy: 0 };
+const vt = `view-transition-name: r-${recipe.cookbook}-${recipe.slug}`;
+const focus = page ? `${vt}; --view-box: inset(${(fy * 100).toFixed(0)}% ${((0.42 - fx) * 100).toFixed(0)}% ${((0.37 - fy) * 100).toFixed(0)}% ${(fx * 100).toFixed(0)}%)` : undefined;
+const search = [
+  ...recipe.langs.map((l: string) => recipe.text[l].title),
+  ...recipe.langs.flatMap((l: string) => recipe.text[l].ingredients),
+  by, ...recipe.tags.map((tg: string) => tagLabel(tg, lang)), t(`kind.${recipe.kind}`, lang), showCookbook,
+].filter(Boolean).join(' ');
+---
+<li class="recipe-card" id={anchor} data-kind={recipe.kind} data-tags={recipe.tags.join(' ')} data-search={search}>
+  <a class="recipe-card__link" href={url(lang, recipe.cookbook, recipe.slug)}>
+    <div class={`recipe-card__media ${photo ? 'has-photo' : page ? 'has-page' : 'has-art'}`} style={focus}>
+      {photo
+        ? <Image src={photo.src} alt="" width={Math.min(720, photo.src.width)} widths={[360, 720]} sizes="(min-width: 760px) 280px, 112px" class="recipe-card__photo" loading="lazy" />
+        : page
+          ? <>
+              <Image src={page.src} alt="" widths={[360, 720]} sizes="(min-width: 760px) 280px, 112px" class="recipe-card__page" loading="lazy" />
+              <span class="recipe-card__badge"><KindArt kind={recipe.kind} /></span>
+            </>
+          : <KindArt kind={recipe.kind} class="recipe-card__art" />}
+    </div>
+    <div class="recipe-card__body">
+      <span class="recipe-card__kind">{showCookbook ? `${showCookbook} · ` : ''}{t(`kind.${recipe.kind}`, lang)}</span>
+      <h3 class="recipe-card__title" lang={text.lang}>{text.title}</h3>
+      {by && <span class="recipe-card__credit">{by}</span>}
+      {recipe.status === 'needs-check' && <span class="recipe-card__flag" title={t('recipe.needscheck', lang)}><span aria-hidden="true">?</span><span class="visually-hidden">{t('recipe.needscheck', lang)}</span></span>}
+    </div>
+  </a>
+</li>

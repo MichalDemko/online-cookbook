@@ -1,0 +1,47 @@
+# made by 100x verify mutate
+# command: node --test test/scale.test.mjs
+# defect: src/lib/scale.js:7 number: 0.75 becomes 1.75
+# exit: 1
+# digest: 6910ee56676fb8ce
+FAIL  scale-amount. a planted defect made the check fail at src/lib/scale.js:7: number: 0.75 becomes 1.75 (exit 1)
+✔ parses the amounts the notebooks use (1.317333ms)
+✔ worked examples, by hand (5.488208ms)
+✔ every amount in a line scales, not only the first (real notebook lines) (0.088375ms)
+✔ numbers that are not amounts stay: temperatures, percent, sizes, times, ratios, size of each item (0.099791ms)
+✔ unscalable lines stay exactly as written (0.056792ms)
+✔ property: scaling by 1 is the identity (all generated lines) (0.0465ms)
+✔ property: every amount becomes amount × factor, every other number and all text stay (4.105291ms)
+✖ edge cases: unicode fractions, zero denominators, nice fractions, rounding bands, defaults (0.416666ms)
+✔ more edges: bad range end, near-whole numbers (0.057291ms)
+✔ round 3: a handful (hrsť) scales; a whole number before "of the" is an amount (0.089292ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.503417
+
+✖ failing tests:
+
+test at test/scale.test.mjs:109:1
+✖ edge cases: unicode fractions, zero denominators, nice fractions, rounding bands, defaults (0.416666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1.75 !== 0.75
+  
+      at TestContext.<anonymous> (file://<project>/test/scale.test.mjs:111:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1.75,
+    expected: 0.75,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

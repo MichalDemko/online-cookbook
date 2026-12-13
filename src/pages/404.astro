@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import KindArt from '../components/art/KindArt.astro';
+import { t, DEFAULT_LANG } from '../lib/i18n.js';
+import { url } from '../lib/url.js';
+const lang = DEFAULT_LANG;
+---
+<Base lang={lang} title="404">
+  <section class="notfound">
+    <KindArt kind="soup" class="notfound__art" />
+    <h1 class="page-title">{t('notfound.title', lang)}</h1>
+    <p><a class="button" href={url(lang)}>{t('notfound.back', lang)}</a> · <a href={url('en')}>{t('notfound.back', 'en')}</a></p>
+  </section>
+</Base>

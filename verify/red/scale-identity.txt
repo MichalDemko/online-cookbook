@@ -1,0 +1,46 @@
+# made by 100x verify mutate
+# command: node --test test/scale.test.mjs
+# defect: src/lib/scale.js:7 number: 0.25 becomes 1.25
+# exit: 1
+# digest: 4bd3db6ba16032d6
+FAIL  scale-identity. a planted defect made the check fail at src/lib/scale.js:7: number: 0.25 becomes 1.25 (exit 1)
+✔ parses the amounts the notebooks use (1.318459ms)
+✔ worked examples, by hand (1.846584ms)
+✔ every amount in a line scales, not only the first (real notebook lines) (0.089958ms)
+✔ numbers that are not amounts stay: temperatures, percent, sizes, times, ratios, size of each item (0.087459ms)
+✔ unscalable lines stay exactly as written (0.050625ms)
+✔ property: scaling by 1 is the identity (all generated lines) (0.049375ms)
+✔ property: every amount becomes amount × factor, every other number and all text stay (3.926625ms)
+✖ edge cases: unicode fractions, zero denominators, nice fractions, rounding bands, defaults (0.405459ms)
+✔ more edges: bad range end, near-whole numbers (0.062084ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.388166
+
+✖ failing tests:
+
+test at test/scale.test.mjs:103:1
+✖ edge cases: unicode fractions, zero denominators, nice fractions, rounding bands, defaults (0.405459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1.25 !== 0.25
+  
+      at TestContext.<anonymous> (file://<project>/test/scale.test.mjs:104:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1.25,
+    expected: 0.25,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

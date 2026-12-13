@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import CookbookCover from '../../components/CookbookCover.astro';
+import RecipeCard from '../../components/RecipeCard.astro';
+import site from '../../../site.config.mjs';
+import { getContent } from '../../lib/content.js';
+import { t, LANGS, localized, countLabel } from '../../lib/i18n.js';
+import { url } from '../../lib/url.js';
+import { feature } from '../../lib/features.js';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+const { cookbooks, recipes } = getContent();
+const dateOf = (r) => (r.added ? new Date(r.added).getTime() : 0);
+// Sample cookbooks (sample: true) stay out of the feed and the dice while there is anything else to show.
+const fed = cookbooks.some((cb) => !cb.sample) ? cookbooks.filter((cb) => !cb.sample) : cookbooks;
+const fedRecipes = recipes.filter((r) => fed.some((cb) => cb.slug === r.cookbook));
+const allUrls = fedRecipes.map((r) => url(lang, r.cookbook, r.slug));
+// While every recipe carries the same date (a notebook imported in one go) "recently added" would
+// just be the first letters of the alphabet: show a spread across dish types instead.
+const sameDay = new Set(fedRecipes.map(dateOf)).size <= 1;
+const spread = (r) => [...`${r.cookbook}/${r.slug}`].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+// Photos first, newest first (or a stable shuffle), then take turns so every book and kind shows up.
+const sorted = [...fedRecipes].sort((a, b) => (b.photos.length > 0) - (a.photos.length > 0) || (sameDay ? spread(a) - spread(b) : dateOf(b) - dateOf(a)));
+const groupKey = (r) => (sameDay ? `${r.cookbook}/${r.kind}` : r.cookbook);
+const keys = [...new Set(sorted.map(groupKey))];
+const queues = keys.map((k) => sorted.filter((r) => groupKey(r) === k));
+const recent = [];
+while (recent.length < 8 && queues.some((q) => q.length)) for (const q of queues) if (q.length && recent.length < 8) recent.push(q.shift());
+---
+<Base lang={lang}>
+  <div class="home-top">
+  <section class="hero">
+    <p class="hero__eyebrow">{countLabel(recipes.length, lang)}</p>
+    <h1 class="hero__title">{localized(site.title, lang)}</h1>
+    <p class="hero__lede">{localized(site.tagline, lang)}</p>
+    {feature('randomRecipe') && allUrls.length > 0 && (
+      <button type="button" class="dice" data-needs-js data-random={JSON.stringify(allUrls)} title={t('home.random.hint', lang)}>
+        <svg class="dice__icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="6"/><circle cx="11" cy="11" r="2"/><circle cx="21" cy="11" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="11" cy="21" r="2"/><circle cx="21" cy="21" r="2"/></svg>
+        <span>{t('home.random', lang)}</span>
+      </button>
+    )}
+  </section>
+  <script>
+    const b = document.querySelector('[data-random]');
+    b?.addEventListener('click', () => {
+      const list = JSON.parse(b.dataset.random);
+      b.classList.add('is-rolling');
+      setTimeout(() => { location.href = list[Math.floor(Math.random() * list.length)]; }, 380);
+    });
+  </script>
+
+  <section class="shelf" aria-labelledby="shelf-h">
+    <h2 id="shelf-h" class="section-title">{t('home.shelf', lang)}</h2>
+    <div class="shelf__books">
+      {cookbooks.map((cb) => <div class="shelf__item"><CookbookCover cookbook={cb} lang={lang} /></div>)}
+    </div>
+    <div class="shelf__plank" aria-hidden="true"></div>
+    <div class="shelf__notes">
+      {cookbooks.map((cb) => (
+        <a class="shelf__note" href={url(lang, cb.slug)}>
+          <span class="shelf__note-title">{localized(cb.title, lang)}</span>
+          {cb.description && <span class="shelf__desc">{localized(cb.description, lang)}</span>}
+        </a>
+      ))}
+    </div>
+  </section>
+  </div>
+
+  <section class="recent" aria-labelledby="recent-h">
+    <h2 id="recent-h" class="section-title">{t(sameDay ? 'home.picks' : 'home.recent', lang)}</h2>
+    <ul class="card-grid">
+      {recent.map((r) => <RecipeCard recipe={r} lang={lang} showCookbook={localized(cookbooks.find((c) => c.slug === r.cookbook).title, lang)} />)}
+    </ul>
+  </section>
+</Base>

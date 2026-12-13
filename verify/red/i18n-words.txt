@@ -1,0 +1,40 @@
+# made by 100x verify mutate
+# command: node --test test/i18n.test.mjs
+# defect: src/lib/i18n.js:2 word: 'json' becomes 'sk'
+# exit: 1
+# digest: a5f379df76c8ed75
+FAIL  i18n-words. a planted defect made the check fail at src/lib/i18n.js:2: word: 'json' becomes 'sk' (exit 1)
+node:internal/modules/esm/assert:127
+    throw new ERR_IMPORT_ATTRIBUTE_UNSUPPORTED('type', type, url);
+          ^
+
+TypeError [ERR_IMPORT_ATTRIBUTE_UNSUPPORTED]: Import attribute "type" with value "sk" is not supported in file://<project>/src/i18n/sk.json
+    at handleInvalidType (node:internal/modules/esm/assert:127:11)
+    at validateAttributes (node:internal/modules/esm/assert:112:14)
+    at defaultLoadSync (node:internal/modules/esm/load:161:3)
+    at #loadAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:809:12)
+    at #loadSync (node:internal/modules/esm/loader:841:53)
+    at ModuleLoader.load (node:internal/modules/esm/loader:790:26)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:501:31)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12) {
+  code: 'ERR_IMPORT_ATTRIBUTE_UNSUPPORTED'
+}
+
+Node.js v26.13.0
+✖ test/i18n.test.mjs (56.843ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.969958
+
+✖ failing tests:
+
+test at test/i18n.test.mjs:1:1
+✖ test/i18n.test.mjs (56.843ms)
+  'test failed'

@@ -1,0 +1,9 @@
+kind: cake
+tags: [torty]
+time:
+  cook: 7
+  rest: 1440
+temperature: 170
+pages: [IMG_0124.jpg, IMG_0125.jpg]
+status: published
+added: 2026-12-13

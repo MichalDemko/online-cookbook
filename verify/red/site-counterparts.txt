@@ -1,0 +1,158 @@
+# made by 100x verify mutate
+# command: node --test test/site.test.mjs
+# defect: tools/check-site.mjs:12 number: 2 becomes 3
+# exit: 1
+# digest: 73e74c090b87bcb3
+FAIL  site-counterparts. a planted defect made the check fail at tools/check-site.mjs:12: number: 2 becomes 3 (exit 1)
+✖ control: a complete site passes (91.8765ms)
+✖ planted: a recipe page missing in one language fails and names it (89.789458ms)
+✖ planted: a broken link and a broken srcset image fail (97.360542ms)
+✔ planted: a new recipe folder that was not built fails (96.311084ms)
+✖ planted: missing cookbook page, link outside the base, folder link without index all fail; external links and non-language files pass (96.719958ms)
+✖ protocol-relative links pass, non-html files need no twin, existing page images are accepted (99.564417ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 631.665875
+
+✖ failing tests:
+
+test at test/site.test.mjs:39:1
+✖ control: a complete site passes (91.8765ms)
+  AssertionError [ERR_ASSERTION]: check-site: 6 problem(s)
+    - missing page for recipe cookbooks/demo/kolac: /sk/demo/kolac/index.html
+    - missing page for recipe cookbooks/demo/kolac: /en/demo/kolac/index.html
+    - missing page for recipe cookbooks/demo/polievka: /sk/demo/polievka/index.html
+    - missing page for recipe cookbooks/demo/polievka: /en/demo/polievka/index.html
+    - missing cookbook page /sk/demo/
+    - missing cookbook page /en/demo/
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<project>/test/site.test.mjs:43:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/site.test.mjs:48:1
+✖ planted: a recipe page missing in one language fails and names it (89.789458ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\/sk\/demo\/kolac\/index\.html has no EN counterpart/. Input:
+  
+  'check-site: 6 problem(s)\n' +
+    '  - missing page for recipe cookbooks/demo/kolac: /sk/demo/kolac/index.html\n' +
+    '  - missing page for recipe cookbooks/demo/kolac: /en/demo/kolac/index.html\n' +
+    '  - missing page for recipe cookbooks/demo/polievka: /sk/demo/polievka/index.html\n' +
+    '  - missing page for recipe cookbooks/demo/polievka: /en/demo/polievka/index.html\n' +
+    '  - missing cookbook page /sk/demo/\n' +
+    '  - missing cookbook page /en/demo/\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/site.test.mjs:55:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'check-site: 6 problem(s)\n  - missing page for recipe cookbooks/demo/kolac: /sk/demo/kolac/index.html\n  - missing page for recipe cookbooks/demo/kolac: /en/demo/kolac/index.html\n  - missing page for recipe cookbooks/demo/polievka: /sk/demo/polievka/index.html\n  - missing page for recipe cookbooks/demo/polievka: /en/demo/polievka/index.html\n  - missing cookbook page /sk/demo/\n  - missing cookbook page /en/demo/\n',
+    expected: /\/sk\/demo\/kolac\/index\.html has no EN counterpart/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/site.test.mjs:59:1
+✖ planted: a broken link and a broken srcset image fail (97.360542ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /broken link \/sk\/demo\/nie-je\//. Input:
+  
+  'check-site: 6 problem(s)\n' +
+    '  - missing page for recipe cookbooks/demo/kolac: /sk/demo/kolac/index.html\n' +
+    '  - missing page for recipe cookbooks/demo/kolac: /en/demo/kolac/index.html\n' +
+    '  - missing page for recipe cookbooks/demo/polievka: /sk/demo/polievka/index.html\n' +
+    '  - missing page for recipe cookbooks/demo/polievka: /en/demo/polievka/index.html\n' +
+    '  - missing cookbook page /sk/demo/\n' +
+    '  - missing cookbook page /en/demo/\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/site.test.mjs:66:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'check-site: 6 problem(s)\n  - missing page for recipe cookbooks/demo/kolac: /sk/demo/kolac/index.html\n  - missing page for recipe cookbooks/demo/kolac: /en/demo/kolac/index.html\n  - missing page for recipe cookbooks/demo/polievka: /sk/demo/polievka/index.html\n  - missing page for recipe cookbooks/demo/polievka: /en/demo/polievka/index.html\n  - missing cookbook page /sk/demo/\n  - missing cookbook page /en/demo/\n',
+    expected: /broken link \/sk\/demo\/nie-je\//,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/site.test.mjs:82:1
+✖ planted: missing cookbook page, link outside the base, folder link without index all fail; external links and non-language files pass (96.719958ms)
+  AssertionError [ERR_ASSERTION]: check-site: 6 problem(s)
+    - missing page for recipe cookbooks/demo/kolac: /sk/demo/kolac/index.html
+    - missing page for recipe cookbooks/demo/kolac: /en/demo/kolac/index.html
+    - missing page for recipe cookbooks/demo/polievka: /sk/demo/polievka/index.html
+    - missing page for recipe cookbooks/demo/polievka: /en/demo/polievka/index.html
+    - missing cookbook page /sk/demo/
+    - missing cookbook page /en/demo/
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<project>/test/site.test.mjs:87:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/site.test.mjs:98:1
+✖ protocol-relative links pass, non-html files need no twin, existing page images are accepted (99.564417ms)
+  AssertionError [ERR_ASSERTION]: check-site: 6 problem(s)
+    - missing page for recipe cookbooks/demo/kolac: /sk/demo/kolac/index.html
+    - missing page for recipe cookbooks/demo/kolac: /en/demo/kolac/index.html
+    - missing page for recipe cookbooks/demo/polievka: /sk/demo/polievka/index.html
+    - missing page for recipe cookbooks/demo/polievka: /en/demo/polievka/index.html
+    - missing cookbook page /sk/demo/
+    - missing cookbook page /en/demo/
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<project>/test/site.test.mjs:106:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,153 @@
+---
+// Line drawings shown for a recipe that has no food photo yet.
+// Colours come from the theme: --art-ink, --art-fill, --art-accent, --art-soft.
+interface Props { kind: string; class?: string; label?: string }
+const { kind, class: cls = '', label } = Astro.props;
+---
+<svg
+  class={`kind-art kind-art--${kind} ${cls}`}
+  viewBox="0 0 120 120"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {kind === 'empty' && (
+    <g>
+      <ellipse class="a-fill" cx="60" cy="66" rx="38" ry="30" />
+      <ellipse class="a-ink" cx="60" cy="66" rx="38" ry="30" />
+      <ellipse class="a-soft" cx="60" cy="66" rx="25" ry="19" />
+      <path class="a-ink" d="M10 34v18M14 34v18M18 34v18M10 52c0 5 8 5 8 0M14 56v38" />
+      <path class="a-ink" d="M106 34c-8 6-8 20 0 24v36" />
+      <path class="a-accent" d="M50 64c4 3 16 3 20 0" />
+    </g>
+  )}
+  {kind === 'soup' && (
+    <g>
+      <path class="a-soft" d="M30 40c-5-6 4-9 0-16M48 36c-5-6 4-9 0-16M66 40c-5-6 4-9 0-16" />
+      <path class="a-fill" d="M16 58h88c0 24-19 40-44 40S16 82 16 58z" />
+      <path class="a-accent-fill" d="M22 58h76c-1 5-3 9-5 12H27c-2-3-4-7-5-12z" />
+      <path class="a-ink" d="M14 58h92M16 58c0 24 19 40 44 40s44-16 44-40M44 98v6h32v-6" />
+      <path class="a-ink" d="M84 20 70 56" />
+      <ellipse class="a-ink a-fill" cx="87" cy="15" rx="5" ry="8" transform="rotate(22 87 15)" />
+      <circle class="a-ink-dot" cx="40" cy="64" r="2" /><circle class="a-ink-dot" cx="56" cy="66" r="2.5" /><circle class="a-ink-dot" cx="74" cy="63" r="2" />
+    </g>
+  )}
+  {kind === 'main' && (
+    <g>
+      <path class="a-fill" d="M22 54h76v30a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12z" />
+      <path class="a-accent-fill" d="M22 72h76v6H22z" />
+      <path class="a-ink" d="M22 54h76v30a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12zM22 62h-9M98 62h9" />
+      <path class="a-fill a-ink" d="M17 54c0-15 86-15 86 0z" />
+      <circle class="a-ink a-fill" cx="60" cy="36" r="5" />
+      <path class="a-soft" d="M40 30c-4-5 3-8 0-13M80 30c-4-5 3-8 0-13" />
+    </g>
+  )}
+  {kind === 'side' && (
+    <g>
+      <ellipse class="a-fill a-ink" cx="60" cy="84" rx="46" ry="12" />
+      <path class="a-fill a-ink" d="M30 80c-4-12 6-22 18-20 10 2 14 12 9 20z" />
+      <path class="a-fill a-ink" d="M56 80c-2-14 10-24 22-20 12 4 12 14 8 20z" />
+      <path class="a-fill a-ink" d="M44 68c-2-12 8-20 18-18 10 2 12 10 9 18z" />
+      <path class="a-accent" d="M48 58c3 2 6 2 8 0M72 66c3 1 5 1 7-1M36 72c2 1 5 1 6 0" />
+      <path class="a-leaf" d="M84 52c8-6 16-4 18 2-6 4-12 4-18-2zM84 52l-6 8" />
+    </g>
+  )}
+  {kind === 'salad' && (
+    <g>
+      <path class="a-leaf-fill a-ink" d="M30 58c-6-14 4-26 16-22 0 10-6 18-16 22z" />
+      <path class="a-leaf-fill a-ink" d="M52 56c-2-16 10-26 22-20-2 12-10 18-22 20z" />
+      <path class="a-accent-fill a-ink" d="M74 58a10 10 0 1 1 18-6" />
+      <circle class="a-accent-fill a-ink" cx="42" cy="56" r="7" />
+      <path class="a-fill" d="M14 58h92c-2 22-22 38-46 38S16 80 14 58z" />
+      <path class="a-ink" d="M12 58h96M14 58c2 22 22 38 46 38s44-16 46-38" />
+      <path class="a-soft" d="M30 74c10 6 50 6 60 0" />
+    </g>
+  )}
+  {kind === 'bread' && (
+    <g>
+      <path class="a-fill a-ink" d="M18 84c0-28 18-44 42-44s42 16 42 44v4a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" />
+      <path class="a-accent" d="M40 56l-8 16M58 52l-8 18M76 56l-8 16M92 66l-5 10" />
+      <path class="a-soft" d="M8 100h104" />
+      <path class="a-ink-dot" d="M30 82h0M46 86h0M66 84h0M84 86h0" />
+    </g>
+  )}
+  {kind === 'cake' && (
+    <g>
+      <path class="a-fill" d="M22 56h76v34c0 6-17 10-38 10s-38-4-38-10z" />
+      <path class="a-accent-fill" d="M22 72c0 6 17 10 38 10s38-4 38-10v6c0 6-17 10-38 10s-38-4-38-10z" />
+      <path class="a-ink" d="M22 56v34c0 6 17 10 38 10s38-4 38-10V56" />
+      <ellipse class="a-fill a-ink" cx="60" cy="56" rx="38" ry="10" />
+      <path class="a-soft" d="M30 60c0 6 4 6 4 0M50 64c0 6 4 6 4 0M70 64c0 7 4 7 4 0M88 60c0 5 4 5 4 0" />
+      <path class="a-ink" d="M60 46c0-8 4-14 10-16" />
+      <circle class="a-accent-fill a-ink" cx="60" cy="48" r="6" />
+    </g>
+  )}
+  {kind === 'cookie' && (
+    <g>
+      <path class="a-fill a-ink" d="m40 22 7 14 15 2-11 11 3 15-14-7-13 7 2-15-11-11 15-2z" />
+      <circle class="a-accent-fill a-ink" cx="40" cy="44" r="4" />
+      <circle class="a-fill a-ink" cx="78" cy="72" r="24" />
+      <circle class="a-fill a-ink" cx="78" cy="72" r="9" />
+      <circle class="a-accent-fill" cx="78" cy="72" r="6" />
+      <path class="a-soft" d="M64 58h0M94 60h0M96 84h0M62 86h0M78 52h0" />
+      <path class="a-fill a-ink" d="M18 92c0-8 12-12 24-6s14 14 6 16-30-2-30-10z" />
+      <path class="a-soft" d="M24 92c6-2 12 0 16 4" />
+    </g>
+  )}
+  {kind === 'dessert' && (
+    <g>
+      <path class="a-fill a-ink" d="M30 46h60l-8 44a8 8 0 0 1-8 6H46a8 8 0 0 1-8-6z" />
+      <path class="a-accent-fill" d="M34 66h52l-3 14H37z" />
+      <path class="a-ink" d="M30 46h60M34 66h52M37 80h46" />
+      <path class="a-fill a-ink" d="M32 46c-2-10 8-14 14-10 2-8 18-10 22-2 8-4 18 2 18 12z" />
+      <circle class="a-accent-fill a-ink" cx="62" cy="28" r="6" />
+      <path class="a-ink" d="M62 22c2-6 6-9 11-10" />
+      <path class="a-soft" d="M50 104h20" />
+    </g>
+  )}
+  {kind === 'drink' && (
+    <g>
+      <path class="a-fill a-ink" d="M44 14h14v16c0 4 10 10 10 22v44a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6V52c0-12 10-18 10-22z" />
+      <path class="a-accent-fill" d="M35 64h32v20H35z" />
+      <path class="a-ink" d="M35 64h32M35 84h32M44 20h14" />
+      <path class="a-soft" d="M40 72h22M40 77h14" />
+      <path class="a-fill a-ink" d="M76 66h22l-3 24a5 5 0 0 1-5 4h-6a5 5 0 0 1-5-4z" />
+      <path class="a-accent-fill" d="M77.5 76h19l-1.6 13a3 3 0 0 1-3 2.5h-9.8a3 3 0 0 1-3-2.5z" />
+      <path class="a-ink" d="M86 94v8M80 102h12" />
+    </g>
+  )}
+  {kind === 'preserve' && (
+    <g>
+      <rect class="a-fill a-ink" x="30" y="40" width="60" height="62" rx="12" />
+      <path class="a-accent-fill" d="M34 62h52v30a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6z" />
+      <rect class="a-fill a-ink" x="34" y="32" width="52" height="10" rx="3" />
+      <path class="a-accent-fill a-ink" d="M26 32c4-10 14-14 34-14s30 4 34 14c-6 3-12 0-18 2-6-3-12 0-16 1-5-1-10-4-16-1-6-2-12 1-18-2z" />
+      <path class="a-ink" d="M30 30c10 4 50 4 60 0" />
+      <rect class="a-paper a-ink" x="44" y="68" width="32" height="18" rx="2" />
+      <path class="a-soft" d="M50 75h20M50 80h12" />
+    </g>
+  )}
+  {kind === 'sauce' && (
+    <g>
+      <path class="a-fill a-ink" d="M20 70h60c0 16-13 28-30 28S20 86 20 70z" />
+      <ellipse class="a-accent-fill a-ink" cx="50" cy="70" rx="30" ry="7" />
+      <path class="a-paper" d="M38 68c6-4 14-4 20 0" />
+      <path class="a-fill a-ink" d="M70 30l34 30-6 6-34-30z" />
+      <path class="a-ink" d="M64 36c-6-6-8-14-2-18s10 4 8 12" />
+      <path class="a-soft" d="M88 92c6 0 12-2 16-6" />
+    </g>
+  )}
+  {kind === 'snack' && (
+    <g>
+      <ellipse class="a-fill a-ink" cx="46" cy="64" rx="22" ry="28" />
+      <path class="a-paper a-ink" d="M66 80c0-14 10-24 22-24s22 10 22 24c0 8-10 14-22 14s-22-6-22-14z" />
+      <circle class="a-accent-fill" cx="88" cy="80" r="9" />
+      <path class="a-soft" d="M36 48c2-4 6-6 10-6" />
+      <path class="a-leaf" d="M14 98c8-10 18-12 26-8M26 92c-2-6 0-10 4-12" />
+      <path class="a-soft" d="M10 104h100" />
+    </g>
+  )}
+</svg>

@@ -1,0 +1,17 @@
+---
+import { localized, countLabel } from '../lib/i18n.js';
+import { url } from '../lib/url.js';
+interface Props { cookbook: any; lang: string; size?: 'shelf' | 'hero'; link?: boolean }
+const { cookbook, lang, size = 'shelf', link = true } = Astro.props;
+const Tag = link ? 'a' : 'div';
+const style = cookbook.color ? `--book-color: ${cookbook.color}` : undefined;
+---
+<Tag class={`book book--${size}`} href={link ? url(lang, cookbook.slug) : undefined} style={style}>
+  <span class="book__spine" aria-hidden="true"></span>
+  <span class="book__band" aria-hidden="true"></span>
+  <span class="book__label">
+    <span class="book__title">{localized(cookbook.title, lang)}</span>
+    {cookbook.author && <span class="book__author">{cookbook.author}</span>}
+  </span>
+  <span class="book__count">{countLabel(cookbook.recipes.length, lang)}</span>
+</Tag>

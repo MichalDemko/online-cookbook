@@ -1,0 +1,41 @@
+---
+// Recipes with status: needs-check, with what the transcriber was unsure about,
+// next to the original page — a worklist for whoever proofreads the notebook.
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import { getContent, recipeText } from '../../../lib/content.js';
+import { t, LANGS, localized } from '../../../lib/i18n.js';
+import { url } from '../../../lib/url.js';
+import { feature } from '../../../lib/features.js';
+
+export function getStaticPaths() {
+  if (!feature('reviewPage')) return [];
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+const { cookbooks, recipes } = getContent();
+const todo = recipes.filter((r) => r.status === 'needs-check');
+---
+<Base lang={lang} title={t('review.title', lang)}>
+  <section class="review">
+    <h1 class="page-title">{t('review.title', lang)} <span class="review__count">{todo.length}</span></h1>
+    <p class="review__lede">{t('review.lede', lang)}</p>
+    {todo.length === 0 && <p class="empty">{t('review.none', lang)}</p>}
+    <ol class="review__list">
+      {todo.map((r) => {
+        const tx = recipeText(r, lang);
+        const cb = cookbooks.find((c) => c.slug === r.cookbook);
+        return (
+          <li class="review__item">
+            {r.pageImages[0] && <Image src={r.pageImages[0].src} alt="" widths={[240, 480]} sizes="160px" class="review__thumb" loading="lazy" />}
+            <div class="review__body">
+              <p class="review__meta">{localized(cb.title, lang)} · <code>{r.dir}</code></p>
+              <h2 class="review__title"><a href={url(lang, r.cookbook, r.slug)}>{tx.title}</a></h2>
+              {tx.uncertain.length > 0 && <ul class="review__notes">{tx.uncertain.map((u) => <li>{u}</li>)}</ul>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+</Base>

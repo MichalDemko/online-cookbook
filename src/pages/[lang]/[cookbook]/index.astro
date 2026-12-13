@@ -1,0 +1,71 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CookbookCover from '../../../components/CookbookCover.astro';
+import KindArt from '../../../components/art/KindArt.astro';
+import RecipeCard from '../../../components/RecipeCard.astro';
+import { getContent, tagLabel } from '../../../lib/content.js';
+import { indexLetter } from '../../../lib/content-core.js';
+import { recipeText } from '../../../lib/content.js';
+import { t, LANGS, localized, countLabel } from '../../../lib/i18n.js';
+import { url } from '../../../lib/url.js';
+
+export function getStaticPaths() {
+  const { cookbooks } = getContent();
+  return LANGS.flatMap((lang) => cookbooks.map((cb) => ({ params: { lang, cookbook: cb.slug }, props: { cb } })));
+}
+const { lang } = Astro.params;
+const { cb } = Astro.props;
+const kinds = [...new Set(cb.recipes.map((r) => r.kind))].map((k) => ({ k, n: cb.recipes.filter((r) => r.kind === k).length }))
+  .sort((a, b) => b.n - a.n);
+const tags = [...new Set(cb.recipes.flatMap((r) => r.tags))].map((tg) => ({ tg, n: cb.recipes.filter((r) => r.tags.includes(tg)).length }))
+  .sort((a, b) => b.n - a.n);
+// A to Z strip like the notebook's own thumb index: first recipe of each letter gets an anchor.
+const letterOf = (r) => indexLetter(recipeText(r, lang).title);
+const firstOf = new Map();
+for (const r of cb.recipes) if (!firstOf.has(letterOf(r))) firstOf.set(letterOf(r), r.slug);
+const showIndex = cb.recipes.length >= 30;
+---
+<Base lang={lang} title={localized(cb.title, lang)} description={localized(cb.description, lang)}>
+  <nav class="crumbs"><a href={url(lang)}>{t('nav.home', lang)}</a></nav>
+  <header class="cookbook-head">
+    <CookbookCover cookbook={cb} lang={lang} size="hero" link={false} />
+    <div class="cookbook-head__text">
+      <h1 class="cookbook-head__title">{localized(cb.title, lang)}</h1>
+      {cb.description && <p class="cookbook-head__desc">{localized(cb.description, lang)}</p>}
+      <p class="cookbook-head__meta">{countLabel(cb.recipes.length, lang)}{cb.author && <> · {t('cookbook.by', lang, { author: cb.author })}</>}</p>
+    </div>
+  </header>
+
+  <div class="filters" data-needs-js data-filter-root data-count-template={t('search.count', lang, { n: '{n}', total: '{total}' })}>
+    <label class="filters__search">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input type="search" placeholder={t('cookbook.filter', lang)} data-filter-text aria-label={t('cookbook.filter', lang)} />
+    </label>
+    <div class="chips" role="group">
+      <button class="chip is-active" type="button" data-filter-chip="">{t('cookbook.all', lang)} <span class="chip__n">{cb.recipes.length}</span></button>
+      {kinds.map(({ k, n }) => <button class="chip" type="button" data-filter-chip={`kind:${k}`}>{t(`kind.${k}`, lang)} <span class="chip__n">{n}</span></button>)}
+      {tags.length > 0 && <button class="chip chip--more" type="button" data-tags-toggle aria-expanded="false" aria-controls="tag-chips">#{t('cookbook.tags', lang)} <span class="chip__n">{tags.length}</span></button>}
+    </div>
+    {tags.length > 0 && (
+      <div class="chips chips--tags" id="tag-chips" role="group" hidden>
+        {tags.map(({ tg, n }) => <button class="chip chip--tag" type="button" data-filter-chip={`tag:${tg}`}>#{tagLabel(tg, lang)} <span class="chip__n">{n}</span></button>)}
+      </div>
+    )}
+    <p class="filters__count" data-filter-count aria-live="polite"></p>
+    {cb.recipes.some((r) => r.status === 'needs-check') && <p class="filters__legend">{t('cookbook.flaglegend', lang)}</p>}
+  </div>
+
+  {showIndex && (
+    <nav class="az" aria-label={t('cookbook.index', lang)}>
+      {[...firstOf].map(([letter, slug]) => <a class="az__letter" href={`#r-${slug}`}>{letter}</a>)}
+    </nav>
+  )}
+  <ul class="card-grid card-grid--book" data-filter-list>
+    {cb.recipes.map((r) => <RecipeCard recipe={r} lang={lang} anchor={firstOf.get(letterOf(r)) === r.slug ? `r-${r.slug}` : undefined} />)}
+  </ul>
+  <p class="empty" data-filter-empty hidden><KindArt kind="empty" class="empty__art" />{t('cookbook.empty', lang)}</p>
+  <script>
+    import { initFilter } from '../../../scripts/filter.js';
+    initFilter();
+  </script>
+</Base>

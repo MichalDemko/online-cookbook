@@ -1,0 +1,28 @@
+---
+// Root: send the reader to their language (saved choice → browser → default).
+import site from '../../site.config.mjs';
+import { url } from '../lib/url.js';
+const langs = site.languages;
+const target = url(langs[0]);
+const map = Object.fromEntries(langs.map((l) => [l, url(l)]));
+---
+<!doctype html>
+<html lang={langs[0]}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{site.title[langs[0]]}</title>
+    {site.searchEngines === false && <meta name="robots" content="noindex, nofollow, noimageindex" />}
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <script is:inline define:vars={{ map, langs }}>
+      var pick = null;
+      try { pick = localStorage.getItem('cookbook-lang'); } catch (e) {}
+      if (!map[pick]) {
+        var nav = (navigator.languages || [navigator.language || '']).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+        pick = nav.find(function (l) { return map[l]; }) || langs[0];
+      }
+      location.replace(map[pick]);
+    </script>
+  </head>
+  <body><a href={target}>{site.title[langs[0]]}</a></body>
+</html>

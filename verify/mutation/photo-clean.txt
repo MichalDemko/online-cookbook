@@ -1,0 +1,60 @@
+$ node --test --test-name-pattern="npm run photo makes it safe" test/content.test.mjs
+mutate photo-clean
+files tools/photo.mjs
+planted 30 of 88 possible edits (sampled, seed 1, at most 30).
+killed    19. The check failed on a planted defect.
+survived  11. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     19 of 30 caught of the defects that ran, 63.3%.
+
+survivors. Each is a defect the check did not notice.
+  tools/photo.mjs:28  condition: /\.(heic|heif)$/i.test(file) becomes true
+  tools/photo.mjs:33  word: 'heif-convert' becomes 'sharp'
+  tools/photo.mjs:33  word: 'heif-convert' becomes 'sips'
+  tools/photo.mjs:33  word: 'heif-convert' becomes '-s'
+  tools/photo.mjs:33  word: 'heif-convert' becomes 'format'
+  tools/photo.mjs:33  word: 'heif-convert' becomes 'jpeg'
+  tools/photo.mjs:33  word: 'ignore' becomes 'sharp'
+  tools/photo.mjs:33  word: 'ignore' becomes 'jpeg'
+  tools/photo.mjs:40  number: 2400 becomes 2401
+  tools/photo.mjs:40  boolean: true becomes false
+  tools/photo.mjs:42  condition: out !== file becomes true
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    tools/photo.mjs:16  number: 2 becomes 3. exit 1
+  killed    tools/photo.mjs:20  condition: !statSync(a).isDirectory() becomes false. exit 1
+  killed    tools/photo.mjs:21  word: 'photos' becomes 'jpeg'. exit 1
+  killed    tools/photo.mjs:21  word: 'photos' becomes 'sips'. exit 1
+  killed    tools/photo.mjs:21  word: 'photos' becomes '-s'. exit 1
+  killed    tools/photo.mjs:21  word: 'photos' becomes '--out'. exit 1
+  survived  tools/photo.mjs:28  condition: /\.(heic|heif)$/i.test(file) becomes true
+  killed    tools/photo.mjs:31  word: 'sips' becomes 'format'. exit 1
+  killed    tools/photo.mjs:31  word: '-s' becomes 'sharp'. exit 1
+  killed    tools/photo.mjs:31  word: '-s' becomes 'sips'. exit 1
+  killed    tools/photo.mjs:31  word: 'jpeg' becomes 'photos'. exit 1
+  killed    tools/photo.mjs:31  word: 'jpeg' becomes '-s'. exit 1
+  killed    tools/photo.mjs:31  word: '--out' becomes 'sharp'. exit 1
+  killed    tools/photo.mjs:31  word: '--out' becomes 'photos'. exit 1
+  killed    tools/photo.mjs:31  word: '--out' becomes 'sips'. exit 1
+  killed    tools/photo.mjs:31  word: '--out' becomes 'format'. exit 1
+  killed    tools/photo.mjs:31  word: 'ignore' becomes 'sharp'. exit 1
+  survived  tools/photo.mjs:33  word: 'heif-convert' becomes 'sharp'
+  survived  tools/photo.mjs:33  word: 'heif-convert' becomes 'sips'
+  survived  tools/photo.mjs:33  word: 'heif-convert' becomes '-s'
+  survived  tools/photo.mjs:33  word: 'heif-convert' becomes 'format'
+  survived  tools/photo.mjs:33  word: 'heif-convert' becomes 'jpeg'
+  survived  tools/photo.mjs:33  word: 'ignore' becomes 'sharp'
+  survived  tools/photo.mjs:33  word: 'ignore' becomes 'jpeg'
+  survived  tools/photo.mjs:40  number: 2400 becomes 2401
+  survived  tools/photo.mjs:40  boolean: true becomes false
+  killed    tools/photo.mjs:41  condition: tmp becomes true. exit 1
+  survived  tools/photo.mjs:42  condition: out !== file becomes true
+  killed    tools/photo.mjs:42  condition: out !== file becomes false. exit 1
+  killed    tools/photo.mjs:42  compare: !== becomes ===. exit 1

@@ -1,0 +1,179 @@
+# made by 100x verify mutate
+# command: node --test test/content.test.mjs
+# defect: src/lib/content-core.js:12 word: 'dessert' becomes 'soup'
+# exit: 1
+# digest: 6088df62a91f0327
+FAIL  content-precondition. a planted defect made the check fail at src/lib/content-core.js:12: word: 'dessert' becomes 'soup' (exit 1)
+ead"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+
+cookbooks/mama/vafle/recipe.yaml: invalid
+  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+
+cookbooks/mama/zemiakove-mesiaciky/recipe.yaml: invalid
+  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+
+cookbooks/mama/zmrzlina/recipe.yaml: invalid
+  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+
+cookbooks/mama/zmrzlina-z-evy/recipe.yaml: invalid
+  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+
+See agents/recipe-format.md for the format.
+warning: cookbooks/asian/korejske-palacinky: no en.md, the EN page shows the SK text
+warning: cookbooks/asian/gyoza-domace: no en.md, the EN page shows the SK text
+warning: cookbooks/asian/korejske-palacinky: no en.md, the EN page shows the SK text
+✔ a clean recipe folder loads (5.709708ms)
+✔ planted: a recipe with no title fails and names the folder and field (0.875292ms)
+✔ planted: unknown kind, missing recipe.yaml, bad folder name, missing page all fail (1.038834ms)
+✔ missing translation falls back to the other language with a flag (0.302833ms)
+✔ drafts and _folders are not published (0.255416ms)
+✖ the real cookbooks/ folder is valid (137.185042ms)
+✔ npm run new creates a folder that passes the check (437.966416ms)
+✔ property: any mix of valid and broken folders either loads all valid ones or throws naming every broken one (40.97075ms)
+✔ schema details: every kind, defaults, empty titles, front matter, ignored pages/ folder, uncertain warning, ordering (2.609458ms)
+✔ more planted faults: invalid YAML, recipe.yaml alone, ignored _cookbook (0.808458ms)
+✔ planted: a misspelt key fails and names the key (no silent drop) (0.804584ms)
+✔ planted: a photo the site cannot show fails with the path and how to convert; supported and hidden files pass (0.58125ms)
+✔ every photo ending the site loads is accepted, and the build glob lists exactly those endings (1.905375ms)
+✖ every recipe kind is accepted (1.815458ms)
+✔ planted: HTML in a recipe body is shown as text, never run; Markdown still works (15.666333ms)
+✔ titles sort and index without leading quote marks; accents file under the base letter (0.595583ms)
+✔ planted: a photo carrying a GPS location fails and names the file; npm run photo makes it safe (90.796125ms)
+✔ credits: surnames become an initial by default, full on request, hidden with false (1.392583ms)
+✔ exifHasGps reads both byte orders, far tables and refuses junk headers (0.318334ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 17
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 826.652083
+
+✖ failing tests:
+
+test at test/content.test.mjs:53:1
+✖ the real cookbooks/ folder is valid (137.185042ms)
+  Error: Command failed: node tools/check-content.mjs
+  Cookbook content has 28 problem(s):
+  
+  cookbooks/mama/burizonovy-kolac/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/cokoladove-gulky/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/domaca-slahacka/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/grilaz/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/karamelizovane-jablka/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/kokosove-gulky/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/kokosove-zebra-rezy/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/krem-na-laskonky/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/krem-z-mascarpone/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/lievance/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/nepecena-kokosova-rolada/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/nugat/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/oblatkova-rolada/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/palacinky/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/plnky-do-kolacov/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/ruska-zmrzlina/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/ryzovy-nakyp/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/sisky/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/sufle/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/turecky-med/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/tvarohova-pena-s-jahodami/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/tvarohove-fanky/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/tvarohove-gulky/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/uzasny-pr-dezert/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/vafle/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/zemiakove-mesiaciky/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/zmrzlina/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  cookbooks/mama/zmrzlina-z-evy/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  See agents/recipe-format.md for the format.
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at checkExecSyncError (node:child_process:990:11)
+      at execFileSync (node:child_process:1026:15)
+      at TestContext.<anonymous> (file://<project>/test/content.test.mjs:54:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    status: 1,
+    signal: null,
+    output: [ null, '', 'Cookbook content has 28 problem(s):\n\ncookbooks/mama/burizonovy-kolac/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/cokoladove-gulky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/domaca-slahacka/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/grilaz/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/karamelizovane-jablka/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/kokosove-gulky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/kokosove-zebra-rezy/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/krem-na-laskonky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/krem-z-mascarpone/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/lievance/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/nepecena-kokosova-rolada/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/nugat/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/oblatkova-rolada/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/palacinky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/plnky-do-kolacov/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/ruska-zmrzlina/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/ryzovy-nakyp/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/sisky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/sufle/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/turecky-med/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/tvarohova-pena-s-jahodami/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/tvarohove-fanky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/tvarohove-gulky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/uzasny-pr-dezert/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/vafle/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/zemiakove-mesiaciky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/zmrzlina/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/zmrzlina-z-evy/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\nSee agents/recipe-format.md for the format.\n' ],
+    pid: 75541,
+    stdout: '',
+    stderr: 'Cookbook content has 28 problem(s):\n\ncookbooks/mama/burizonovy-kolac/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/cokoladove-gulky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/domaca-slahacka/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/grilaz/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/karamelizovane-jablka/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/kokosove-gulky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/kokosove-zebra-rezy/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/krem-na-laskonky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/krem-z-mascarpone/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/lievance/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/nepecena-kokosova-rolada/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/nugat/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/oblatkova-rolada/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/palacinky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/plnky-do-kolacov/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/ruska-zmrzlina/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/ryzovy-nakyp/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/sisky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/sufle/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/turecky-med/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/tvarohova-pena-s-jahodami/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/tvarohove-fanky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/tvarohove-gulky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/uzasny-pr-dezert/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/vafle/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/zemiakove-mesiaciky/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/zmrzlina/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\ncookbooks/mama/zmrzlina-z-evy/recipe.yaml: invalid\n  - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"\n\nSee agents/recipe-format.md for the format.\n'
+  }
+
+test at test/content.test.mjs:170:1
+✖ every recipe kind is accepted (1.815458ms)
+  Error: Cookbook content has 1 problem(s):
+  
+  cookbooks/demo/polievka/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"drink"|"preserve"|"sauce"|"snack"
+  
+  See agents/recipe-format.md for the format.
+      at loadContent (file://<project>/src/lib/content-core.js:230:11)
+      at TestContext.<anonymous> (file://<project>/test/content.test.mjs:173:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

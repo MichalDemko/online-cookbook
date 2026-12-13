@@ -1,0 +1,34 @@
+---
+import Base from '../../../layouts/Base.astro';
+import KindArt from '../../../components/art/KindArt.astro';
+import RecipeCard from '../../../components/RecipeCard.astro';
+import { getContent } from '../../../lib/content.js';
+import { t, LANGS, localized } from '../../../lib/i18n.js';
+import { feature } from '../../../lib/features.js';
+
+export function getStaticPaths() {
+  if (!feature('search')) return [];
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+const { cookbooks, recipes } = getContent();
+const cbTitle = (slug) => localized(cookbooks.find((c) => c.slug === slug).title, lang);
+---
+<Base lang={lang} title={t('search.title', lang)}>
+  <section class="search-page" data-filter-root data-count-template={t('search.count', lang, { n: '{n}', total: '{total}' })}>
+    <h1 class="page-title">{t('search.title', lang)}</h1>
+    <label class="filters__search filters__search--big" data-needs-js>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input type="search" placeholder={t('search.placeholder', lang)} data-filter-text data-filter-url autofocus aria-label={t('search.title', lang)} />
+    </label>
+    <p class="filters__count" data-filter-count aria-live="polite"></p>
+    <ul class="card-grid" data-filter-list>
+      {recipes.map((r) => <RecipeCard recipe={r} lang={lang} showCookbook={cbTitle(r.cookbook)} />)}
+    </ul>
+    <p class="empty" data-filter-empty hidden><KindArt kind="empty" class="empty__art" />{t('search.none', lang)}</p>
+  </section>
+  <script>
+    import { initFilter } from '../../../scripts/filter.js';
+    initFilter();
+  </script>
+</Base>

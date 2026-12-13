@@ -1,0 +1,65 @@
+$ node --test test/content.test.mjs
+mutate content-precondition
+files src/lib/content-core.js
+planted 40 of 491 possible edits (sampled, seed 1, at most 40).
+killed    34. The check failed on a planted defect.
+survived  6. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     34 of 40 caught of the defects that ran, 85%.
+
+survivors. Each is a defect the check did not notice.
+  src/lib/content-core.js:104  compare: < becomes <=
+  src/lib/content-core.js:105  logic: && becomes ||
+  src/lib/content-core.js:177  number: 1 becomes 0
+  src/lib/content-core.js:222  compare: > becomes >=
+  src/lib/content-core.js:267  word: 'initials' becomes 'marked'
+  src/lib/content-core.js:267  word: 'initials' becomes 'soup'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    src/lib/content-core.js:12  word: 'dessert' becomes 'soup'. exit 1
+  killed    src/lib/content-core.js:12  word: 'drink' becomes 'yaml'. exit 1
+  killed    src/lib/content-core.js:14  word: 'needs-check' becomes 'zod'. exit 1
+  killed    src/lib/content-core.js:14  word: 'draft' becomes 'en'. exit 1
+  killed    src/lib/content-core.js:14  word: 'draft' becomes 'soup'. exit 1
+  killed    src/lib/content-core.js:39  word: 'published' becomes 'sk'. exit 1
+  killed    src/lib/content-core.js:51  compare: !== becomes ===. exit 1
+  killed    src/lib/content-core.js:74  condition: !m becomes true. exit 1
+  killed    src/lib/content-core.js:96  word: 'jpg' becomes 'yaml'. exit 1
+  killed    src/lib/content-core.js:96  word: 'webp' becomes 'marked'. exit 1
+  killed    src/lib/content-core.js:96  word: 'Jpeg' becomes 'sk'. exit 1
+  killed    src/lib/content-core.js:96  word: 'Webp' becomes 'en'. exit 1
+  killed    src/lib/content-core.js:103  condition: !b || !b.length becomes true. exit 1
+  survived  src/lib/content-core.js:104  compare: < becomes <=
+  survived  src/lib/content-core.js:105  logic: && becomes ||
+  killed    src/lib/content-core.js:106  number: 2 becomes 3. exit 1
+  killed    src/lib/content-core.js:106  compare: === becomes !==. exit 1
+  killed    src/lib/content-core.js:108  number: 8 becomes 9. exit 1
+  killed    src/lib/content-core.js:109  arithmetic: + becomes -. exit 1
+  killed    src/lib/content-core.js:109  number: 16 becomes 17. exit 1
+  killed    src/lib/content-core.js:111  condition: ifd + 2 > b.length becomes true. exit 1
+  killed    src/lib/content-core.js:113  operand: delete || count > 400. exit 1
+  killed    src/lib/content-core.js:113  compare: > becomes >=. exit 1
+  killed    src/lib/content-core.js:114  number: 12 becomes 13. exit 1
+  killed    src/lib/content-core.js:116  boolean: false becomes true. exit 1
+  killed    src/lib/content-core.js:127  condition: name.startsWith('.') becomes true. exit 1
+  killed    src/lib/content-core.js:130  condition: !/^(jpe?g|png|webp|avif)$/i.test(ext) becomes true. exit 1
+  killed    src/lib/content-core.js:169  condition: !m || IGNORED.test(m[1]) becomes false. exit 1
+  killed    src/lib/content-core.js:169  operand: delete || IGNORED.test(m[1]). exit 1
+  survived  src/lib/content-core.js:177  number: 1 becomes 0
+  killed    src/lib/content-core.js:185  condition: !cookbooks.has(cookbook) becomes true. exit 1
+  survived  src/lib/content-core.js:222  compare: > becomes >=
+  killed    src/lib/content-core.js:223  word: 'published' becomes 'soup'. exit 1
+  killed    src/lib/content-core.js:225  condition: meta.status === 'draft' becomes true. exit 1
+  killed    src/lib/content-core.js:225  word: 'draft' becomes 'soup'. exit 1
+  killed    src/lib/content-core.js:241  arithmetic: - becomes +. exit 1
+  killed    src/lib/content-core.js:242  word: 'sk' becomes 'en'. exit 1
+  killed    src/lib/content-core.js:242  word: 'sk' becomes 'soup'. exit 1
+  survived  src/lib/content-core.js:267  word: 'initials' becomes 'marked'
+  survived  src/lib/content-core.js:267  word: 'initials' becomes 'soup'

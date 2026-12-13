@@ -1,0 +1,206 @@
+# made by 100x verify mutate
+# command: node --test test/content.test.mjs
+# defect: src/lib/content-core.js:8 word: 'sk' becomes 'zod'
+# exit: 1
+# digest: 72601b3d8658db61
+FAIL  content-liveness. a planted defect made the check fail at src/lib/content-core.js:8: word: 'sk' becomes 'zod' (exit 1)
+warning: cookbooks/mama/plnka-na-2-kacky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/plnky-do-kolacov: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/polievka-zo-zelenej-fazulky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/prazske-kapustniky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/pudingose: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/pudingova-babovka: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/pudingovo-jablkovy-kolac: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/pudingovy-kolac-valika: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/rafaelo: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/rezance-lecky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/ruska-zmrzlina: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/rychla-bublanina-z-tv: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/rychly-jablkovy-kolac: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/rychly-kolac-c-1: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/rychly-kolac-c-2-pernikovy: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/ryzovy-nakyp: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/scirankova-polievka: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/sisky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/slane-syrove-oblatky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/smotanova-bublanina: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/storoznicky-borsc: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/strudla-zo-sladkej-smotany: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/struhany-tvarohovy-kolac: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/sufle: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/sunquikovy-kolac: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/sypana-strudla: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/trasena-torta: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/trene-mnecene-cesto: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/turecky-med: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/tvarohova-pena-s-jahodami: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/tvarohove-fanky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/tvarohove-gulky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/tvarohovy-zakusok-kremes: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/ule: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/uzasny-pr-dezert: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/vafle: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/vanilkove-rozky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/varena-knedla: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/velkonocna-hrudka: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/velkonocny-syrek: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/vianocne-oblatky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/vianocne-rovne-oblatky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/vianocne-trubicky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/vianocny-pernik: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/viedenske-rezy: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/vlockove-kopky-c-1: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/vlockove-kopky-c-2: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/vlockove-kopky-c-3: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/zapecene-zemiaky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/zazvorovica: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/zelatinovy-kolac: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/zemiakove-krokety: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/zemiakove-mesiaciky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/zmrzlina: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/mama/zmrzlina-z-evy: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/asian/gyoza: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/asian/korejske-palacinky: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/asian/miso-polievka: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/asian/pad-thai: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/asian/vajcova-ryza: no zod.md, the ZOD page shows the EN text
+warning: cookbooks/asian/zelene-kari: no zod.md, the ZOD page shows the EN text
+✖ a clean recipe folder loads (5.784ms)
+✖ planted: a recipe with no title fails and names the folder and field (0.569541ms)
+✔ planted: unknown kind, missing recipe.yaml, bad folder name, missing page all fail (1.658334ms)
+✖ missing translation falls back to the other language with a flag (0.21125ms)
+✔ drafts and _folders are not published (0.212541ms)
+✔ the real cookbooks/ folder is valid (178.550125ms)
+✔ npm run new creates a folder that passes the check (199.55625ms)
+✖ property: any mix of valid and broken folders either loads all valid ones or throws naming every broken one (1.589542ms)
+✖ schema details: every kind, defaults, empty titles, front matter, ignored pages/ folder, uncertain warning, ordering (1.725417ms)
+✔ more planted faults: invalid YAML, recipe.yaml alone, ignored _cookbook (0.605208ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 5
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 480.526667
+
+✖ failing tests:
+
+test at test/content.test.mjs:17:1
+✖ a clean recipe folder loads (5.784ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   'sk',
+      'en'
+    ]
+  
+      at TestContext.<anonymous> (file://<project>/test/content.test.mjs:21:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'en' ],
+    expected: [ 'sk', 'en' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/content.test.mjs:24:1
+✖ planted: a recipe with no title fails and names the folder and field (0.569541ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file://<project>/test/content.test.mjs:26:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/content.test.mjs:38:1
+✖ missing translation falls back to the other language with a flag (0.21125ms)
+  Error: Cookbook content has 1 problem(s):
+  
+  cookbooks/demo/polievka: needs at least one of sk.md / en.md
+  
+  See agents/recipe-format.md for the format.
+      at loadContent (file://<project>/src/lib/content-core.js:169:11)
+      at TestContext.<anonymous> (file://<project>/test/content.test.mjs:41:33)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/content.test.mjs:72:1
+✖ property: any mix of valid and broken folders either loads all valid ones or throws naming every broken one (1.589542ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  Error: Cookbook content has 3 problem(s):
+  
+  cookbooks/demo/r0/en.md: must start with a front matter block between "---" lines
+  
+  cookbooks/demo/r1: needs at least one of sk.md / en.md
+  
+  cookbooks/demo/r2/recipe.yaml: invalid
+    - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"dessert"|"drink"|"preserve"|"sauce"|"snack"
+  
+  See agents/recipe-format.md for the format.
+      at TestContext.<anonymous> (file://<project>/test/content.test.mjs:90:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Cookbook content has 3 problem(s):
+    
+    cookbooks/demo/r0/en.md: must start with a front matter block between "---" lines
+    
+    cookbooks/demo/r1: needs at least one of sk.md / en.md
+    
+    cookbooks/demo/r2/recipe.yaml: invalid
+      - kind: Invalid option: expected one of "soup"|"main"|"side"|"salad"|"bread"|"cake"|"cookie"|"dessert"|"drink"|"preserve"|"sauce"|"snack"
+    
+    See agents/recipe-format.md for the format.
+        at loadContent (file://<project>/src/lib/content-core.js:169:11)
+        at file://<project>/test/content.test.mjs:90:27
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at TestContext.<anonymous> (file://<project>/test/content.test.mjs:90:14)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1402:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+        at Test.postRun (node:internal/test_runner/test:1542:19)
+        at Test.run (node:internal/test_runner/test:1467:12),
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/content.test.mjs:95:1
+✖ schema details: every kind, defaults, empty titles, front matter, ignored pages/ folder, uncertain warning, ordering (1.725417ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file://<project>/test/content.test.mjs:103:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /front matter/,
+    operator: 'throws',
+    diff: 'simple'
+  }

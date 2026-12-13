@@ -1,0 +1,194 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import KindArt from '../../../components/art/KindArt.astro';
+import site from '../../../../site.config.mjs';
+import { getContent, recipeText, renderBody, tagLabel, pageSpot, credit } from '../../../lib/content.js';
+import { t, LANGS, localized, formatMinutes, servingsWord } from '../../../lib/i18n.js';
+import { url } from '../../../lib/url.js';
+import { feature } from '../../../lib/features.js';
+
+export function getStaticPaths() {
+  const { cookbooks, recipes } = getContent();
+  return LANGS.flatMap((lang) =>
+    recipes.map((r) => {
+      const cb = cookbooks.find((c) => c.slug === r.cookbook);
+      const i = cb.recipes.indexOf(r);
+      return {
+        params: { lang, cookbook: r.cookbook, recipe: r.slug },
+        props: { r, cb, prev: cb.recipes[i - 1], next: cb.recipes[i + 1] },
+      };
+    }),
+  );
+}
+const { lang } = Astro.params;
+const { r, cb, prev, next } = Astro.props;
+const text = recipeText(r, lang);
+const spot = pageSpot(r);
+const by = credit(r);
+// The picture a chat app shows when someone pastes the link: the food photo, else the notebook page.
+const shareSrc = r.photos[0]?.src ?? (site.showSourcePages ? r.pageImages[0]?.src : undefined);
+const shareImage = site.site && shareSrc ? (await getImage({ src: shareSrc, width: 1200, format: 'jpeg' })).src : undefined;
+// A two-page spread holds several recipes: on phones the hero shows only the half with this one.
+const mainPage = r.pageImages[0]?.src;
+const half = mainPage && mainPage.width / mainPage.height > 1.25 ? (spot.cx < 0.5 ? 'left' : 'right') : null;
+const halfStyle = half ? `--half-ratio: ${Math.round(mainPage.width / 2)} / ${mainPage.height}` : undefined;
+const body = renderBody(text.body);
+const photo = r.photos[0];
+const showPages = site.showSourcePages && r.pageImages.length > 0;
+// No food photo yet → the handwritten page takes the hero spot; otherwise it gets its own column.
+const pagesInHero = showPages && !photo;
+const pagesInColumn = showPages && !!photo;
+const facts = [
+  r.time?.prep && [t('recipe.prep', lang), formatMinutes(r.time.prep, lang)],
+  r.time?.cook && [t('recipe.cook', lang), formatMinutes(r.time.cook, lang)],
+  r.time?.rest && [t('recipe.rest', lang), formatMinutes(r.time.rest, lang)],
+  r.temperature && [t('recipe.temp', lang), `${r.temperature} °C`],
+  r.yield && [t('recipe.yield', lang), r.yield],
+].filter(Boolean);
+const cbTitle = localized(cb.title, lang);
+const titleOf = (x) => recipeText(x, lang).title;
+---
+<Base lang={lang} title={text.title} description={text.summary} bodyClass="page-recipe" image={shareImage}>
+  <article class={`recipe ${pagesInColumn ? 'recipe--with-page' : ''} ${pagesInHero ? 'recipe--page-hero' : ''} ${photo ? 'recipe--with-photo' : ''}`} data-recipe data-lang={lang}>
+    <nav class="crumbs"><a href={url(lang)}>{t('nav.home', lang)}</a><span aria-hidden="true">/</span><a href={url(lang, cb.slug)}>{cbTitle}</a></nav>
+
+    <header class="recipe__head">
+      <div class="recipe__head-text">
+        <p class="recipe__kind">
+          <span>{t(`kind.${r.kind}`, lang)}</span>
+          {r.tags.map((tg) => <a class="recipe__tag" href={`${url(lang, cb.slug)}#tag:${tg}`}>#{tagLabel(tg, lang)}</a>)}
+        </p>
+        <h1 class="recipe__title" lang={text.lang}>{text.title}</h1>
+        {by && <p class="recipe__credit"><span class="recipe__credit-dash" aria-hidden="true">~</span> {by}</p>}
+      </div>
+      <div class="recipe__head-media" style={`view-transition-name: r-${r.cookbook}-${r.slug}`}>
+        {photo
+          ? <Image src={photo.src} alt={text.title} width={Math.min(1200, photo.src.width)} widths={[480, 800, 1200]} sizes="(min-width: 960px) 480px, 100vw" class="recipe__photo" loading="eager" />
+          : pagesInHero
+            ? (
+              <div class="hero-pages" id="original">
+                {r.pageImages.map((p, i) => (
+                  <figure class={`original__page ${i === 0 ? 'original__page--main' : 'original__page--thumb'} ${i === 0 && half ? `original__page--half-${half}` : ''}`} style={i === 0 ? halfStyle : undefined}>
+                    <button type="button" class="original__open" data-page-open={i} data-focus-x={i === 0 ? spot.cx.toFixed(2) : undefined} data-focus-y={i === 0 ? spot.cy.toFixed(2) : undefined} data-focus-top={i === 0 ? spot.fy.toFixed(2) : undefined} aria-label={`${t('recipe.original', lang)} ${i + 1}. ${t('recipe.original.hint', lang)}`}>
+                      <Image src={p.src} alt={`${t('recipe.original', lang)}: ${text.title}`} widths={i === 0 ? [600, 1000, 1600] : [300]} sizes={i === 0 ? (half ? '(min-width: 760px) 560px, 200vw' : '(min-width: 760px) 560px, 100vw') : '160px'} class="original__img" loading="eager" />
+                    </button>
+                    {i === 0 && <figcaption class="original__caption">{t('recipe.original', lang)} · {t('recipe.original.hint', lang)}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )
+            : <div class="recipe__art"><KindArt kind={r.kind} label={t(`kind.${r.kind}`, lang)} /><span class="recipe__art-note">{t('recipe.nophoto', lang)}</span></div>}
+      </div>
+      <div class="recipe__head-meta">
+        {text.summary && <p class="recipe__summary" lang={text.lang}>{text.summary}</p>}
+        {facts.length > 0 && (
+          <dl class="facts">
+            {facts.map(([k, v]) => <div class="facts__item"><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        )}
+      </div>
+    </header>
+
+    <div class="notices">
+      {r.status === 'needs-check' && <p class="notice notice--check"><span class="notice__icon" aria-hidden="true">✎</span>{t(!text.fallback && text.translation === 'machine' ? 'recipe.needscheck.machine' : 'recipe.needscheck', lang)}{showPages && <a class="notice__link" href="#original">{t('recipe.original.show', lang)} →</a>}</p>}
+      {text.fallback && <p class="notice notice--lang">{t('recipe.fallback', lang)}</p>}
+      {!text.fallback && text.translation === 'machine' && r.status !== 'needs-check' && <p class="notice notice--machine">{t('recipe.machine', lang)}</p>}
+    </div>
+
+    {(feature('cookMode') || feature('print') || pagesInColumn) && <div class="toolbar" role="toolbar" data-needs-js>
+      {feature('cookMode') && <button class="toolbar__btn" type="button" data-cookmode aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v3a7 7 0 0 1-14 0zM3 11h18M9 4c-1 2 1 3 0 5M14 4c-1 2 1 3 0 5"/></svg>
+        {t('recipe.cookmode', lang)}
+      </button>}
+      {feature('print') && <button class="toolbar__btn" type="button" data-print>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>
+        {t('recipe.print', lang)}
+      </button>}
+      {pagesInColumn && <a class="toolbar__btn toolbar__btn--page" href="#original">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg>
+        {t('recipe.original.show', lang)}
+      </a>}
+      <p class="toolbar__hint" data-cookmode-hint hidden>{t('recipe.cookmode.on', lang)}</p>
+    </div>}
+
+    <div class="recipe__grid">
+      {text.ingredients.length > 0 && (
+        <section class="ingredients" aria-labelledby="ing-h">
+          <div class="ingredients__head">
+            <h2 id="ing-h" class="recipe__h2">{t('recipe.ingredients', lang)}</h2>
+            {feature('scaler') && <div class="scaler" data-needs-js role="group" aria-label={t('recipe.scale', lang)}>
+              {[['½', 0.5], ['1×', 1], ['2×', 2], ['3×', 3]].map(([label, f]) => (
+                <button type="button" class={`scaler__btn ${f === 1 ? 'is-active' : ''}`} data-scale={f} aria-pressed={f === 1 ? 'true' : 'false'}>{label}</button>
+              ))}
+            </div>}
+          </div>
+          {r.servings && <p class="ingredients__servings"><span data-servings={r.servings}>{r.servings}</span> <span data-servings-word={JSON.stringify(['one', 'few', 'many', 'frac'].map((k) => t(`recipe.servings.${k}`, lang)))}>{servingsWord(r.servings, lang)}</span></p>}
+          <ul class="ingredients__list" lang={text.lang}>
+            {text.ingredients.map((line) =>
+              /:\s*$/.test(line)
+                ? <li class="ingredients__group">{line.replace(/:\s*$/, '')}</li>
+                : <li class="ingredients__item"><label><input type="checkbox" class="ingredients__check" /><span data-ingredient={line}>{line}</span></label></li>
+            )}
+          </ul>
+          <p class="scaler__note" data-scale-note hidden>{t('recipe.scale.note', lang)}</p>
+        </section>
+      )}
+
+      <section class="method" aria-labelledby="method-h">
+        <h2 id="method-h" class="recipe__h2">{t('recipe.method', lang)}</h2>
+        <div class="method__body prose" lang={text.lang} set:html={body} />
+        {text.uncertain.length > 0 && (
+          <details class="uncertain" open>
+            <summary>{t('recipe.uncertain', lang)} ({text.uncertain.length})</summary>
+            <ul>{text.uncertain.map((u) => <li>{u}</li>)}</ul>
+          </details>
+        )}
+      </section>
+
+      {pagesInColumn && (
+        <aside class="original" id="original" aria-labelledby="orig-h">
+          <h2 id="orig-h" class="recipe__h2">{t('recipe.original', lang)}</h2>
+          {r.pageImages.map((p, i) => (
+            <figure class="original__page">
+              <button type="button" class="original__open" data-page-open={i} data-focus-x={i === 0 ? spot.cx.toFixed(2) : undefined} data-focus-y={i === 0 ? spot.cy.toFixed(2) : undefined} data-focus-top={i === 0 ? spot.fy.toFixed(2) : undefined} aria-label={`${t('recipe.original', lang)} ${i + 1}. ${t('recipe.original.hint', lang)}`}>
+                <Image src={p.src} alt={`${t('recipe.original', lang)}: ${text.title}`} widths={[480, 900]} sizes="(min-width: 1100px) 360px, (min-width: 700px) 50vw, 100vw" class="original__img" loading="lazy" />
+              </button>
+              <figcaption class="original__caption">{t('recipe.original.hint', lang)}</figcaption>
+            </figure>
+          ))}
+        </aside>
+      )}
+    </div>
+
+    {r.photos.length > 1 && (
+      <section class="gallery" aria-labelledby="gal-h">
+        <h2 id="gal-h" class="recipe__h2">{t('recipe.photos', lang)}</h2>
+        <div class="gallery__grid">
+          {r.photos.slice(1).map((p) => <Image src={p.src} alt={text.title} width={Math.min(800, p.src.width)} widths={[400, 800]} sizes="(min-width: 900px) 300px, 50vw" class="gallery__img" loading="lazy" />)}
+        </div>
+      </section>
+    )}
+
+    {showPages && (
+      <dialog class="page-viewer" data-page-viewer aria-label={t('recipe.original', lang)}>
+        <form method="dialog" class="page-viewer__bar"><button class="page-viewer__close" aria-label={t('viewer.close', lang)}>×</button></form>
+        <div class="page-viewer__scroll" data-page-scroll>
+          {r.pageImages.map((p, i) => (
+            <Image src={p.src} alt={`${t('recipe.original', lang)}: ${text.title}`} widths={[1600, p.src.width]} sizes="(max-width: 900px) 260vw, 100vw" class="page-viewer__img" data-page-full={i} loading="lazy" hidden />
+          ))}
+        </div>
+      </dialog>
+    )}
+
+    <nav class="pager" aria-label="recipes">
+      {prev ? <a class="pager__link pager__link--prev" href={url(lang, cb.slug, prev.slug)}><span class="pager__dir">← {t('recipe.prev', lang)}</span><span class="pager__title">{titleOf(prev)}</span></a> : <span />}
+      <a class="pager__back" href={url(lang, cb.slug)}>{t('recipe.back', lang)}</a>
+      {next ? <a class="pager__link pager__link--next" href={url(lang, cb.slug, next.slug)}><span class="pager__dir">{t('recipe.next', lang)} →</span><span class="pager__title">{titleOf(next)}</span></a> : <span />}
+    </nav>
+  </article>
+  <script>
+    import { initRecipe } from '../../../scripts/recipe.js';
+    initRecipe();
+  </script>
+</Base>

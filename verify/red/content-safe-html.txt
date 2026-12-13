@@ -1,0 +1,53 @@
+# made by 100x verify mutate
+# command: node --test test/content.test.mjs
+# defect: src/lib/content-core.js:219 boolean: false becomes true
+# exit: 1
+# digest: c0a1c260107c4a43
+FAIL  content-safe-html. a planted defect made the check fail at src/lib/content-core.js:219: boolean: false becomes true (exit 1)
+✔ a clean recipe folder loads (5.55175ms)
+✔ planted: a recipe with no title fails and names the folder and field (1.030791ms)
+✔ planted: unknown kind, missing recipe.yaml, bad folder name, missing page all fail (0.946791ms)
+✔ missing translation falls back to the other language with a flag (0.2685ms)
+✔ drafts and _folders are not published (0.243667ms)
+✔ the real cookbooks/ folder is valid (143.325666ms)
+✔ npm run new creates a folder that passes the check (418.415292ms)
+✔ property: any mix of valid and broken folders either loads all valid ones or throws naming every broken one (41.314167ms)
+✔ schema details: every kind, defaults, empty titles, front matter, ignored pages/ folder, uncertain warning, ordering (3.33975ms)
+✔ more planted faults: invalid YAML, recipe.yaml alone, ignored _cookbook (0.578917ms)
+✔ planted: a misspelt key fails and names the key (no silent drop) (1.266959ms)
+✔ planted: a photo the site cannot show fails with the path and how to convert; supported and hidden files pass (0.763833ms)
+✔ every photo ending the site loads is accepted, and the build glob lists exactly those endings (3.366833ms)
+✔ every recipe kind is accepted (1.147791ms)
+✖ planted: HTML in a recipe body is shown as text, never run; Markdown still works (17.7645ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 726.076833
+
+✖ failing tests:
+
+test at test/content.test.mjs:176:1
+✖ planted: HTML in a recipe body is shown as text, never run; Markdown still works (17.7645ms)
+  AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type object (Promise {
+    <pending>,
+    Symbol(async_id_symbol): 411,
+    Symbol(trigger_async_id_symbol): 408
+  })
+      at TestContext.<anonymous> (file://<project>/test/content.test.mjs:178:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Promise],
+    expected: /<script|<img|<div/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

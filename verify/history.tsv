@@ -1,0 +1,147 @@
+ts	id	event	commit	hash	note	result
+2026-12-13T14:58:38Z	scale-identity	add	a37e96f	63b571a4fe562a00	scaleLine(line, 1) returns the line unchanged, and lines with no leading amount are unchanged for every factor	unchecked
+2026-12-13T14:58:38Z	scale-amount	add	a37e96f	63b571a4fe562a00	after scaleLine(line, f) the leading amount equals the original amount times f within display rounding, and the text after it is identical	unchecked
+2026-12-13T14:58:38Z	content-precondition	add	a37e96f	afc7a70a14458312	a recipe folder is published only if recipe.yaml and at least one of sk.md/en.md pass the schema; otherwise loading throws an error naming that folder and field	unchecked
+2026-12-13T14:58:38Z	site-counterparts	add	a37e96f	0f964af7517f1368	check-site fails unless every valid recipe folder has a page under every language, every language page has its twin, and every internal link, image and srcset entry resolves	unchecked
+2026-12-13T14:58:38Z	content-liveness	add	a37e96f	afc7a70a14458312	loadContent returns or throws for any map of up to 12 recipe folders with random faults (200 generated cases), never hangs or drops a valid folder silently	unchecked
+2026-12-13T14:58:39Z	scale-identity	run	a37e96f	63b571a4fe562a00	exit 0, 0.1 s	holds
+2026-12-13T14:58:39Z	scale-amount	run	a37e96f	63b571a4fe562a00	exit 0, 0.1 s	holds
+2026-12-13T14:58:39Z	content-precondition	run	a37e96f	afc7a70a14458312	exit 0, 0.5 s	holds
+2026-12-13T14:58:39Z	site-counterparts	run	a37e96f	0f964af7517f1368	exit 0, 0.4 s	holds
+2026-12-13T14:58:40Z	content-liveness	run	a37e96f	afc7a70a14458312	exit 0, 0.5 s	holds
+2026-12-13T14:58:48Z	scale-identity	mutate	a37e96f	63b571a4fe562a00	killed 42, survived 18, invalid 0. 60 planted of 119 possible, seed 1. Report in verify/mutation/scale-identity.txt	killed 42 of 60
+2026-12-13T14:58:48Z	scale-amount	mutate	a37e96f	63b571a4fe562a00	killed 42, survived 18, invalid 0. 60 planted of 119 possible, seed 1. Report in verify/mutation/scale-amount.txt	killed 42 of 60
+2026-12-13T14:58:57Z	content-precondition	mutate	a37e96f	afc7a70a14458312	killed 40, survived 20, invalid 0. 60 planted of 252 possible, seed 1. Report in verify/mutation/content-precondition.txt	killed 40 of 60
+2026-12-13T14:58:57Z	content-liveness	mutate	a37e96f	afc7a70a14458312	killed 40, survived 20, invalid 0. 60 planted of 252 possible, seed 1. Report in verify/mutation/content-liveness.txt	killed 40 of 60
+2026-12-13T14:59:06Z	site-counterparts	mutate	a37e96f	0f964af7517f1368	killed 41, survived 19, invalid 0. 60 planted of 67 possible, seed 1. Report in verify/mutation/site-counterparts.txt	killed 41 of 60
+2026-12-13T15:05:07Z	scale-identity	mutate	fa4453e	63b571a4fe562a00	killed 71, survived 9, invalid 0. 80 planted of 119 possible, seed 1. Report in verify/mutation/scale-identity.txt	killed 71 of 80
+2026-12-13T15:05:07Z	scale-amount	mutate	fa4453e	63b571a4fe562a00	killed 71, survived 9, invalid 0. 80 planted of 119 possible, seed 1. Report in verify/mutation/scale-amount.txt	killed 71 of 80
+2026-12-13T15:05:20Z	content-precondition	mutate	fa4453e	afc7a70a14458312	killed 70, survived 10, invalid 0. 80 planted of 252 possible, seed 1. Report in verify/mutation/content-precondition.txt	killed 70 of 80
+2026-12-13T15:05:20Z	content-liveness	mutate	fa4453e	afc7a70a14458312	killed 70, survived 10, invalid 0. 80 planted of 252 possible, seed 1. Report in verify/mutation/content-liveness.txt	killed 70 of 80
+2026-12-13T15:05:32Z	site-counterparts	mutate	fa4453e	0f964af7517f1368	killed 54, survived 13, invalid 0. 67 planted. Report in verify/mutation/site-counterparts.txt	killed 54 of 67
+2026-12-13T15:05:59Z	scale-identity	mutate	fa4453e	63b571a4fe562a00	killed 74, survived 6, invalid 0. 80 planted of 119 possible, seed 1. Report in verify/mutation/scale-identity.txt	killed 74 of 80
+2026-12-13T15:05:59Z	scale-amount	mutate	fa4453e	63b571a4fe562a00	killed 74, survived 6, invalid 0. 80 planted of 119 possible, seed 1. Report in verify/mutation/scale-amount.txt	killed 74 of 80
+2026-12-13T15:06:13Z	content-precondition	mutate	fa4453e	afc7a70a14458312	killed 73, survived 7, invalid 0. 80 planted of 252 possible, seed 1. Report in verify/mutation/content-precondition.txt	killed 73 of 80
+2026-12-13T15:06:13Z	content-liveness	mutate	fa4453e	afc7a70a14458312	killed 73, survived 7, invalid 0. 80 planted of 252 possible, seed 1. Report in verify/mutation/content-liveness.txt	killed 73 of 80
+2026-12-13T15:06:28Z	site-counterparts	mutate	fa4453e	0f964af7517f1368	killed 58, survived 9, invalid 0. 67 planted. Report in verify/mutation/site-counterparts.txt	killed 58 of 67
+2026-12-13T15:06:28Z	scale-identity	run	fa4453e	63b571a4fe562a00	exit 0, 0.1 s	holds
+2026-12-13T15:06:28Z	scale-amount	run	fa4453e	63b571a4fe562a00	exit 0, 0.1 s	holds
+2026-12-13T15:06:28Z	content-precondition	run	fa4453e	afc7a70a14458312	exit 0, 0.5 s	holds
+2026-12-13T15:06:28Z	site-counterparts	run	fa4453e	0f964af7517f1368	exit 0, 0.7 s	holds
+2026-12-13T15:06:29Z	content-liveness	run	fa4453e	afc7a70a14458312	exit 0, 0.5 s	holds
+2026-12-13T15:07:47Z	i18n-words	add	fa4453e	d07edd76daec832d	UI strings exist in both languages with matching placeholders; Slovak counts use 1 / 2-4 / 0,5+ forms; minutes read as min, h, h+min or whole days; switching language keeps the rest of the path	unchecked
+2026-12-13T15:07:51Z	i18n-words	mutate	fa4453e	d07edd76daec832d	killed 49, survived 9, invalid 0. 58 planted. Report in verify/mutation/i18n-words.txt	killed 49 of 58
+2026-12-13T15:07:55Z	i18n-words	run	fa4453e	d07edd76daec832d	exit 0, 0.1 s	holds
+2026-12-13T15:07:56Z	waived-src-lib-content-js	waive	fa4453e		thin glue: wires Vite globs, config flags and CLI output to content-core.js and check-site, whose rules content-precondition and site-counterparts already cover; checked end to end by every build	waived
+2026-12-13T15:07:56Z	waived-src-lib-features-js	waive	fa4453e		thin glue: wires Vite globs, config flags and CLI output to content-core.js and check-site, whose rules content-precondition and site-counterparts already cover; checked end to end by every build	waived
+2026-12-13T15:07:56Z	waived-tools-check-content-mjs	waive	fa4453e		thin glue: wires Vite globs, config flags and CLI output to content-core.js and check-site, whose rules content-precondition and site-counterparts already cover; checked end to end by every build	waived
+2026-12-13T15:07:56Z	waived-tools-new-recipe-mjs	waive	fa4453e		thin glue: wires Vite globs, config flags and CLI output to content-core.js and check-site, whose rules content-precondition and site-counterparts already cover; checked end to end by every build	waived
+2026-12-13T15:07:56Z	waived-src-scripts-filter-js	waive	fa4453e		browser-only DOM behaviour (filter chips, saved language, cook mode, scaler wiring); the number logic lives in scale.js under its own rules; checked by screenshots in each polish pass	waived
+2026-12-13T15:07:56Z	waived-src-scripts-lang-js	waive	fa4453e		browser-only DOM behaviour (filter chips, saved language, cook mode, scaler wiring); the number logic lives in scale.js under its own rules; checked by screenshots in each polish pass	waived
+2026-12-13T15:07:56Z	waived-src-scripts-recipe-js	waive	fa4453e		browser-only DOM behaviour (filter chips, saved language, cook mode, scaler wiring); the number logic lives in scale.js under its own rules; checked by screenshots in each polish pass	waived
+2026-12-13T15:07:56Z	waived-tools-import-pages-mjs	waive	fa4453e		one-off image converter that shells out to sips/sharp on owner photos; its output is reviewed by eye and the extracted pages are committed	waived
+2026-12-13T15:08:17Z	scale-identity	run	60be494	63b571a4fe562a00	exit 0, 0.1 s	holds
+2026-12-13T15:08:17Z	scale-amount	run	60be494	63b571a4fe562a00	exit 0, 0.1 s	holds
+2026-12-13T15:08:18Z	content-precondition	run	60be494	afc7a70a14458312	exit 0, 0.5 s	holds
+2026-12-13T15:08:18Z	site-counterparts	run	60be494	0f964af7517f1368	exit 0, 0.7 s	holds
+2026-12-13T15:08:19Z	content-liveness	run	60be494	afc7a70a14458312	exit 0, 0.5 s	holds
+2026-12-13T15:08:19Z	i18n-words	run	60be494	d07edd76daec832d	exit 0, 0.1 s	holds
+2026-12-13T15:28:15Z	scale-identity	amend	eca4ae8	bee01dd285060745	was {"property":"scaleLine(line, 1) returns the line unchanged, and lines with no leading amount are unchanged for every factor","covers":"src/lib/scale.js","command":"node --test test/scale.test.mjs","level":"sampled"} evidence: review round 1 F2: scaler now scales every amount, not only the leading one	unchecked
+2026-12-13T15:28:15Z	scale-amount	amend	eca4ae8	bee01dd285060745	was {"property":"after scaleLine(line, f) the leading amount equals the original amount times f within display rounding, and the text after it is identical","covers":"src/lib/scale.js","command":"node --test test/scale.test.mjs","level":"sampled"} evidence: review round 1 F2: every amount scales; numbers that are not amounts stay	unchecked
+2026-12-13T15:28:15Z	content-precondition	amend	eca4ae8	b8e55a59057e2035	was {"property":"a recipe folder is published only if recipe.yaml and at least one of sk.md/en.md pass the schema; otherwise loading throws an error naming that folder and field","covers":"src/lib/content-core.js","command":"node --test test/content.test.mjs","level":"sampled"} evidence: review round 1 F4/F7: unknown keys and photos the site cannot show are now errors	unchecked
+2026-12-13T15:28:15Z	scale-identity	run	eca4ae8	bee01dd285060745	exit 0, 0.1 s	holds
+2026-12-13T15:28:15Z	scale-amount	run	eca4ae8	bee01dd285060745	exit 0, 0.1 s	holds
+2026-12-13T15:28:15Z	content-precondition	run	eca4ae8	b8e55a59057e2035	exit 0, 0.7 s	holds
+2026-12-13T15:28:16Z	site-counterparts	run	eca4ae8	0f964af7517f1368	exit 0, 0.7 s	holds
+2026-12-13T15:28:17Z	content-liveness	run	eca4ae8	b8e55a59057e2035	exit 0, 0.7 s	holds
+2026-12-13T15:28:17Z	i18n-words	run	eca4ae8	d07edd76daec832d	exit 0, 0.1 s	holds
+2026-12-13T15:28:24Z	scale-amount	mutate	eca4ae8	bee01dd285060745	killed 73, survived 7, invalid 0. 80 planted of 171 possible, seed 1. Report in verify/mutation/scale-amount.txt	killed 73 of 80
+2026-12-13T15:28:40Z	content-precondition	mutate	eca4ae8	b8e55a59057e2035	killed 56, survived 24, invalid 0. 80 planted of 348 possible, seed 1. Report in verify/mutation/content-precondition.txt	killed 56 of 80
+2026-12-13T15:29:08Z	content-precondition	mutate	eca4ae8	b8e55a59057e2035	killed 75, survived 5, invalid 0. 80 planted of 348 possible, seed 1. Report in verify/mutation/content-precondition.txt	killed 75 of 80
+2026-12-13T15:29:12Z	scale-identity	mutate	eca4ae8	bee01dd285060745	killed 73, survived 7, invalid 0. 80 planted of 171 possible, seed 1. Report in verify/mutation/scale-identity.txt	killed 73 of 80
+2026-12-13T15:29:12Z	scale-identity	run	eca4ae8	bee01dd285060745	exit 0, 0.1 s	holds
+2026-12-13T15:29:12Z	scale-amount	run	eca4ae8	bee01dd285060745	exit 0, 0.1 s	holds
+2026-12-13T15:29:12Z	content-precondition	run	eca4ae8	b8e55a59057e2035	exit 0, 0.7 s	holds
+2026-12-13T15:29:13Z	site-counterparts	run	eca4ae8	0f964af7517f1368	exit 0, 0.7 s	holds
+2026-12-13T15:29:14Z	content-liveness	run	eca4ae8	b8e55a59057e2035	exit 0, 0.7 s	holds
+2026-12-13T15:29:14Z	i18n-words	run	eca4ae8	d07edd76daec832d	exit 0, 0.1 s	holds
+2026-12-13T15:29:32Z	content-safe-html	add	eca4ae8	6c647381090e5fde	renderMarkdown never emits a raw HTML tag taken from a recipe file: HTML in the input comes out escaped as text, Markdown formatting still renders	unchecked
+2026-12-13T15:29:32Z	scale-identity	run	eca4ae8	bee01dd285060745	exit 0, 0.1 s	holds
+2026-12-13T15:29:33Z	scale-amount	run	eca4ae8	bee01dd285060745	exit 0, 0.1 s	holds
+2026-12-13T15:29:33Z	content-precondition	run	eca4ae8	6c647381090e5fde	exit 0, 0.7 s	holds
+2026-12-13T15:29:33Z	site-counterparts	run	eca4ae8	0f964af7517f1368	exit 0, 0.7 s	holds
+2026-12-13T15:29:34Z	content-liveness	run	eca4ae8	6c647381090e5fde	exit 0, 0.8 s	holds
+2026-12-13T15:29:35Z	i18n-words	run	eca4ae8	d07edd76daec832d	exit 0, 0.1 s	holds
+2026-12-13T15:29:35Z	content-safe-html	run	eca4ae8	6c647381090e5fde	exit 0, 0.7 s	holds
+2026-12-13T15:29:44Z	content-safe-html	mutate	eca4ae8	6c647381090e5fde	killed 1, survived 2, invalid 0. 3 planted. Report in verify/mutation/content-safe-html.txt	killed 1 of 3
+2026-12-13T15:29:44Z	content-precondition	sync	eca4ae8	6c647381090e5fde	renderMarkdown added at the end of content-core.js; loading rules unchanged; check re-run passes	holds
+2026-12-13T15:29:44Z	content-liveness	sync	eca4ae8	6c647381090e5fde	renderMarkdown added at the end of content-core.js; loading rules unchanged; check re-run passes	holds
+2026-12-13T15:29:44Z	scale-identity	run	eca4ae8	bee01dd285060745	exit 0, 0.1 s	holds
+2026-12-13T15:29:44Z	scale-amount	run	eca4ae8	bee01dd285060745	exit 0, 0.1 s	holds
+2026-12-13T15:29:44Z	content-precondition	run	eca4ae8	6c647381090e5fde	exit 0, 0.7 s	holds
+2026-12-13T15:29:45Z	site-counterparts	run	eca4ae8	0f964af7517f1368	exit 0, 0.7 s	holds
+2026-12-13T15:29:46Z	content-liveness	run	eca4ae8	6c647381090e5fde	exit 0, 0.7 s	holds
+2026-12-13T15:29:46Z	i18n-words	run	eca4ae8	d07edd76daec832d	exit 0, 0.1 s	holds
+2026-12-13T15:29:47Z	content-safe-html	run	eca4ae8	6c647381090e5fde	exit 0, 0.7 s	holds
+2026-12-13T15:43:12Z	scale-identity	run	50d2a20	898f9320f19d51be	exit 0, 0.1 s	holds
+2026-12-13T15:43:12Z	scale-amount	run	50d2a20	898f9320f19d51be	exit 0, 0.1 s	holds
+2026-12-13T15:43:12Z	content-precondition	run	50d2a20	7f307747ff8b56cb	exit 0, 0.7 s	holds
+2026-12-13T15:43:13Z	site-counterparts	run	50d2a20	0f964af7517f1368	exit 0, 0.7 s	holds
+2026-12-13T15:43:13Z	content-liveness	run	50d2a20	7f307747ff8b56cb	exit 0, 0.8 s	holds
+2026-12-13T15:43:14Z	i18n-words	run	50d2a20	d07edd76daec832d	exit 0, 0.1 s	holds
+2026-12-13T15:43:14Z	content-safe-html	run	50d2a20	7f307747ff8b56cb	exit 0, 0.8 s	holds
+2026-12-13T15:43:20Z	scale-amount	amend	50d2a20	898f9320f19d51be	was {"property":"after scaleLine(line, f) every amount in the line equals the original times f within display rounding, every number that is not an amount (temperature, percent, size, time, ratio, size of each item after x/×) and all other text are identical","covers":"src/lib/scale.js","command":"node --test test/scale.test.mjs","level":"sampled"} evidence: review round 2 F1: shares of the batch (do 1/2 cesta, 1/2 na spodok) are not amounts	unchecked
+2026-12-13T15:43:20Z	scale-identity	sync	50d2a20	898f9320f19d51be	round 2 added the SHARE rule; identity and no-amount lines unchanged, check passes	holds
+2026-12-13T15:43:20Z	content-precondition	sync	50d2a20	7f307747ff8b56cb	round 2 added sortTitle, indexLetter and the optional sample key; loading and escaping rules unchanged, check passes	holds
+2026-12-13T15:43:20Z	content-liveness	sync	50d2a20	7f307747ff8b56cb	round 2 added sortTitle, indexLetter and the optional sample key; loading and escaping rules unchanged, check passes	holds
+2026-12-13T15:43:20Z	content-safe-html	sync	50d2a20	7f307747ff8b56cb	round 2 added sortTitle, indexLetter and the optional sample key; loading and escaping rules unchanged, check passes	holds
+2026-12-13T15:43:20Z	scale-identity	run	50d2a20	898f9320f19d51be	exit 0, 0.1 s	holds
+2026-12-13T15:43:20Z	scale-amount	run	50d2a20	898f9320f19d51be	exit 0, 0.1 s	holds
+2026-12-13T15:43:20Z	content-precondition	run	50d2a20	7f307747ff8b56cb	exit 0, 0.8 s	holds
+2026-12-13T15:43:21Z	site-counterparts	run	50d2a20	0f964af7517f1368	exit 0, 0.8 s	holds
+2026-12-13T15:43:22Z	content-liveness	run	50d2a20	7f307747ff8b56cb	exit 0, 0.8 s	holds
+2026-12-13T15:43:23Z	i18n-words	run	50d2a20	d07edd76daec832d	exit 0, 0.1 s	holds
+2026-12-13T15:43:23Z	content-safe-html	run	50d2a20	7f307747ff8b56cb	exit 0, 0.8 s	holds
+2026-12-13T15:43:28Z	scale-amount	mutate	50d2a20	898f9320f19d51be	killed 74, survived 6, invalid 0. 80 planted of 172 possible, seed 1. Report in verify/mutation/scale-amount.txt	killed 74 of 80
+2026-12-13T16:02:10Z	content-precondition	amend	6612e47	6e6d129df8b78f90	was {"property":"a recipe folder is published only if recipe.yaml and at least one of sk.md/en.md pass the strict schema (unknown keys rejected) and every file in its photos/ folder is a supported image; otherwise loading throws an error naming that file and field","covers":"src/lib/content-core.js","command":"node --test test/content.test.mjs","level":"sampled"} evidence: review round 3 F1: a photo in photos/ that carries a GPS block is refused, named, with the npm run photo fix	unchecked
+2026-12-13T16:02:10Z	scale-identity	run	6612e47	944c2746f6494cff	exit 0, 0.1 s	holds
+2026-12-13T16:02:10Z	scale-amount	run	6612e47	944c2746f6494cff	exit 0, 0.1 s	holds
+2026-12-13T16:02:10Z	content-precondition	run	6612e47	6e6d129df8b78f90	exit 0, 0.9 s	holds
+2026-12-13T16:02:11Z	site-counterparts	run	6612e47	0f964af7517f1368	exit 0, 0.7 s	holds
+2026-12-13T16:02:12Z	content-liveness	run	6612e47	6e6d129df8b78f90	exit 0, 0.9 s	holds
+2026-12-13T16:02:13Z	i18n-words	run	6612e47	7727539688f6261b	exit 0, 0.1 s	holds
+2026-12-13T16:02:13Z	content-safe-html	run	6612e47	6e6d129df8b78f90	exit 0, 0.8 s	holds
+2026-12-13T16:02:25Z	content-precondition	mutate	6612e47	6e6d129df8b78f90	killed 29, survived 11, invalid 0. 40 planted of 491 possible, seed 1. Report in verify/mutation/content-precondition.txt	killed 29 of 40
+2026-12-13T16:02:28Z	scale-amount	mutate	6612e47	944c2746f6494cff	killed 56, survived 4, invalid 0. 60 planted of 174 possible, seed 1. Report in verify/mutation/scale-amount.txt	killed 56 of 60
+2026-12-13T16:02:31Z	scale-identity	sync	6612e47	944c2746f6494cff	round 3 changes; check passes on current code	holds
+2026-12-13T16:02:31Z	scale-amount	sync	6612e47	944c2746f6494cff	round 3 changes; check passes on current code	holds
+2026-12-13T16:02:31Z	content-liveness	sync	6612e47	6e6d129df8b78f90	round 3 changes; check passes on current code	holds
+2026-12-13T16:02:31Z	content-safe-html	sync	6612e47	6e6d129df8b78f90	round 3 changes; check passes on current code	holds
+2026-12-13T16:02:32Z	i18n-words	sync	6612e47	7727539688f6261b	round 3: pluralForm/servingsWord added with tests; key parity unchanged	holds
+2026-12-13T16:02:51Z	content-precondition	run	6612e47	6e6d129df8b78f90	exit 0, 0.8 s	holds
+2026-12-13T16:03:02Z	content-precondition	mutate	6612e47	6e6d129df8b78f90	killed 33, survived 7, invalid 0. 40 planted of 491 possible, seed 1. Report in verify/mutation/content-precondition.txt	killed 33 of 40
+2026-12-13T16:03:17Z	content-precondition	run	6612e47	6e6d129df8b78f90	exit 0, 0.9 s	holds
+2026-12-13T16:03:29Z	content-precondition	mutate	6612e47	6e6d129df8b78f90	killed 34, survived 6, invalid 0. 40 planted of 491 possible, seed 1. Report in verify/mutation/content-precondition.txt	killed 34 of 40
+2026-12-13T16:08:44Z	photo-clean	add	c01c365	1e61e401af660663	after npm run photo on a phone photo, the file in photos/ is a JPEG that carries no GPS location (no EXIF GPS block), upright and at most 2400 px	unchecked
+2026-12-13T16:08:44Z	photo-clean	run	c01c365	1e61e401af660663	exit 0, 0.3 s	holds
+2026-12-13T16:08:48Z	photo-clean	mutate	c01c365	1e61e401af660663	killed 2, survived 28, invalid 0. 30 planted of 88 possible, seed 1. Report in verify/mutation/photo-clean.txt	killed 2 of 30
+2026-12-13T16:09:06Z	photo-clean	run	c01c365	1e61e401af660663	exit 0, 0.6 s	holds
+2026-12-13T16:09:13Z	photo-clean	mutate	c01c365	1e61e401af660663	killed 19, survived 11, invalid 0. 30 planted of 88 possible, seed 1. Report in verify/mutation/photo-clean.txt	killed 19 of 30
+2026-12-13T16:09:19Z	scale-identity	run	c01c365	944c2746f6494cff	exit 0, 0.1 s	holds
+2026-12-13T16:09:19Z	scale-amount	run	c01c365	944c2746f6494cff	exit 0, 0.1 s	holds
+2026-12-13T16:09:19Z	content-precondition	run	c01c365	6e6d129df8b78f90	exit 0, 1.3 s	holds
+2026-12-13T16:09:21Z	site-counterparts	run	c01c365	0f964af7517f1368	exit 0, 0.7 s	holds
+2026-12-13T16:09:21Z	content-liveness	run	c01c365	6e6d129df8b78f90	exit 0, 1.2 s	holds
+2026-12-13T16:09:23Z	i18n-words	run	c01c365	7727539688f6261b	exit 0, 0.1 s	holds
+2026-12-13T16:09:23Z	content-safe-html	run	c01c365	6e6d129df8b78f90	exit 0, 1.2 s	holds
+2026-12-13T16:09:24Z	photo-clean	run	c01c365	1e61e401af660663	exit 0, 0.6 s	holds
+2026-12-13T16:55:21Z	site-counterparts	run	daae595	669cf6e67ef74eae	exit 0, 0.9 s	holds
+2026-12-13T16:55:22Z	site-counterparts	sync	daae595	669cf6e67ef74eae	added the robots noindex check (step 4) with two planted tests; link and twin checks unchanged	holds
+2026-12-13T17:09:30Z	scale-identity	run	a5c88a9	944c2746f6494cff	exit 0, 0.1 s	holds
+2026-12-13T17:09:30Z	scale-amount	run	a5c88a9	944c2746f6494cff	exit 0, 0.1 s	holds
+2026-12-13T17:09:30Z	content-precondition	run	a5c88a9	6e6d129df8b78f90	exit 0, 1.2 s	holds
+2026-12-13T17:09:31Z	site-counterparts	run	a5c88a9	669cf6e67ef74eae	exit 0, 0.9 s	holds
+2026-12-13T17:09:32Z	content-liveness	run	a5c88a9	6e6d129df8b78f90	exit 0, 1.2 s	holds
+2026-12-13T17:09:33Z	i18n-words	run	a5c88a9	7727539688f6261b	exit 0, 0.1 s	holds
+2026-12-13T17:09:33Z	content-safe-html	run	a5c88a9	6e6d129df8b78f90	exit 0, 1.3 s	holds
+2026-12-13T17:09:35Z	photo-clean	run	a5c88a9	1e61e401af660663	exit 0, 0.6 s	holds

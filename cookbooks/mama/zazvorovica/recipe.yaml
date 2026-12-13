@@ -1,0 +1,9 @@
+kind: drink
+tags: [napoje, alkohol]
+credit: Danka V.
+time:
+  prep: 15
+  rest: 7200
+pages: [IMG_0065.jpg, IMG_0076.jpg]
+status: needs-check
+added: 2026-12-13

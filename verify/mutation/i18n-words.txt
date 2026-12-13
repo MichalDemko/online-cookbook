@@ -1,0 +1,86 @@
+$ node --test test/i18n.test.mjs
+mutate i18n-words
+files src/lib/i18n.js, src/lib/url.js
+planted 58 edits, every one this command can make here.
+killed    49. The check failed on a planted defect.
+survived  9. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     49 of 58 caught of the defects that ran, 84.5%.
+
+survivors. Each is a defect the check did not notice.
+  src/lib/i18n.js:7  number: 0 becomes 1
+  src/lib/i18n.js:18  operand: delete lang === 'sk' &&
+  src/lib/i18n.js:23  compare: !== becomes ===
+  src/lib/i18n.js:27  operand: delete && min % 1440 === 0
+  src/lib/i18n.js:27  compare: >= becomes >
+  src/lib/i18n.js:27  number: 2880 becomes 2881
+  src/lib/i18n.js:35  condition: value == null becomes false
+  src/lib/i18n.js:37  number: 0 becomes 1
+  src/lib/url.js:10  arithmetic: + becomes -
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    src/lib/i18n.js:2  word: 'json' becomes 'sk'. exit 1
+  killed    src/lib/i18n.js:2  word: 'json' becomes 'string'. exit 1
+  killed    src/lib/i18n.js:3  word: 'json' becomes 'sk'. exit 1
+  killed    src/lib/i18n.js:3  word: 'json' becomes 'string'. exit 1
+  survived  src/lib/i18n.js:7  number: 0 becomes 1
+  killed    src/lib/i18n.js:17  condition: n === 1 becomes true. exit 1
+  killed    src/lib/i18n.js:17  condition: n === 1 becomes false. exit 1
+  killed    src/lib/i18n.js:17  compare: === becomes !==. exit 1
+  killed    src/lib/i18n.js:17  number: 1 becomes 0. exit 1
+  killed    src/lib/i18n.js:18  condition: lang === 'sk' && n >= 2 && n <= 4 becomes true. exit 1
+  killed    src/lib/i18n.js:18  condition: lang === 'sk' && n >= 2 && n <= 4 becomes false. exit 1
+  survived  src/lib/i18n.js:18  operand: delete lang === 'sk' &&
+  killed    src/lib/i18n.js:18  operand: delete && n >= 2. exit 1
+  killed    src/lib/i18n.js:18  operand: delete && n <= 4. exit 1
+  killed    src/lib/i18n.js:18  compare: === becomes !==. exit 1
+  killed    src/lib/i18n.js:18  word: 'sk' becomes 'json'. exit 1
+  killed    src/lib/i18n.js:18  word: 'sk' becomes 'string'. exit 1
+  killed    src/lib/i18n.js:18  logic: && becomes ||. exit 1
+  killed    src/lib/i18n.js:18  compare: >= becomes >. exit 1
+  killed    src/lib/i18n.js:18  number: 2 becomes 3. exit 1
+  killed    src/lib/i18n.js:18  logic: && becomes ||. exit 1
+  killed    src/lib/i18n.js:18  compare: <= becomes <. exit 1
+  killed    src/lib/i18n.js:18  number: 4 becomes 5. exit 1
+  survived  src/lib/i18n.js:23  compare: !== becomes ===
+  killed    src/lib/i18n.js:27  condition: min >= 2880 && min % 1440 === 0 becomes true. exit 1
+  killed    src/lib/i18n.js:27  condition: min >= 2880 && min % 1440 === 0 becomes false. exit 1
+  killed    src/lib/i18n.js:27  operand: delete min >= 2880 &&. exit 1
+  survived  src/lib/i18n.js:27  operand: delete && min % 1440 === 0
+  survived  src/lib/i18n.js:27  compare: >= becomes >
+  survived  src/lib/i18n.js:27  number: 2880 becomes 2881
+  killed    src/lib/i18n.js:27  logic: && becomes ||. exit 1
+  killed    src/lib/i18n.js:27  arithmetic: % becomes *. exit 1
+  killed    src/lib/i18n.js:27  number: 1440 becomes 1441. exit 1
+  killed    src/lib/i18n.js:27  compare: === becomes !==. exit 1
+  killed    src/lib/i18n.js:27  number: 0 becomes 1. exit 1
+  killed    src/lib/i18n.js:27  arithmetic: / becomes *. exit 1
+  killed    src/lib/i18n.js:27  number: 1440 becomes 1441. exit 1
+  killed    src/lib/i18n.js:28  condition: min < 60 becomes true. exit 1
+  killed    src/lib/i18n.js:28  condition: min < 60 becomes false. exit 1
+  killed    src/lib/i18n.js:28  compare: < becomes <=. exit 1
+  killed    src/lib/i18n.js:28  number: 60 becomes 61. exit 1
+  killed    src/lib/i18n.js:29  arithmetic: / becomes *. exit 1
+  killed    src/lib/i18n.js:29  number: 60 becomes 61. exit 1
+  killed    src/lib/i18n.js:30  arithmetic: % becomes *. exit 1
+  killed    src/lib/i18n.js:30  number: 60 becomes 61. exit 1
+  killed    src/lib/i18n.js:35  condition: value == null becomes true. exit 1
+  survived  src/lib/i18n.js:35  condition: value == null becomes false
+  killed    src/lib/i18n.js:35  compare: == becomes !=. exit 1
+  killed    src/lib/i18n.js:36  condition: typeof value === 'string' becomes true. exit 1
+  killed    src/lib/i18n.js:36  condition: typeof value === 'string' becomes false. exit 1
+  killed    src/lib/i18n.js:36  compare: === becomes !==. exit 1
+  killed    src/lib/i18n.js:36  word: 'string' becomes 'json'. exit 1
+  killed    src/lib/i18n.js:36  word: 'string' becomes 'sk'. exit 1
+  survived  src/lib/i18n.js:37  number: 0 becomes 1
+  killed    src/lib/url.js:6  arithmetic: + becomes -. exit 1
+  killed    src/lib/url.js:6  arithmetic: + becomes -. exit 1
+  survived  src/lib/url.js:10  arithmetic: + becomes -
+  killed    src/lib/url.js:15  number: 1 becomes 0. exit 1
