@@ -36,7 +36,7 @@ Look at each page image at full size. For each page:
   (in handwritten notebooks often underlined or in another ink colour).
 - If the text at the top of a page continues a recipe from the previous page,
   join it to that recipe and add both page files to its `pages:`.
-- Note who the recipe is credited to (`(teta B…)`, `→ babka B`) —
+- Note who the recipe is credited to (`(teta B…)`, `→ babka G`) —
   that goes to `credit` in `recipe.yaml`, not into the title. Write a surname
   as its initial only ("Teta B."): the repository is public.
 - Crossed-out text: leave it out. Text added in the margin or between lines:

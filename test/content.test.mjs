@@ -229,7 +229,7 @@ test('credits: surnames become an initial by default, full on request, hidden wi
   assert.equal(creditText('Zuzka Kov.'), 'Zuzka K.');
   assert.equal(creditText('Teta Horváthová'), 'Teta H.');
   assert.equal(creditText('Hela, Milka'), 'Hela, Milka');
-  assert.equal(creditText('Babka B.'), 'Babka B.');
+  assert.equal(creditText('Babka G.'), 'Babka G.');
   for (const kept of ['Dánsky klub', 'Dni Ukrajiny v Košiciach', 'z obalu kypriaceho prášku', 'Mama', 'TV'])
     assert.equal(creditText(kept), kept);
   assert.equal(creditText('Anna Nováková', 'full'), 'Anna Nováková');
