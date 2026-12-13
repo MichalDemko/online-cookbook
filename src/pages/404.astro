@@ -1,11 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import KindArt from '../components/art/KindArt.astro';
-import { t, DEFAULT_LANG } from '../lib/i18n.js';
+import { t, DEFAULT_LANG, LANGS } from '../lib/i18n.js';
 import { url } from '../lib/url.js';
 const lang = DEFAULT_LANG;
+// "/sk/" → "/" (or "/cookbook/" when built for a sub-folder)
+const base = url(lang).slice(0, -(lang.length + 1));
 ---
 <Base lang={lang} title="404">
+  <script is:inline define:vars={{ base, langs: LANGS }}>
+    // The site moved from a folder (github.io/online-cookbook/) to its own address. An old link
+    // like /online-cookbook/sk/mama/ lands here: drop the extra folder and go to the same page.
+    var rest = location.pathname.slice(base.length);
+    var m = rest.match(new RegExp('^[^/]+/((?:' + langs.join('|') + ')(?:/.*)?)$'));
+    if (m) location.replace(base + m[1] + location.search + location.hash);
+  </script>
   <section class="notfound">
     <KindArt kind="soup" class="notfound__art" />
     <h1 class="page-title">{t('notfound.title', lang)}</h1>
